@@ -1,0 +1,24 @@
+{
+  "name": "holiday-jeopardy-party",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Broadcast-grade Holiday Jeopardy! Family Christmas Night Edition web game with dual-screen TV casting, pure Web Audio studio sound engine, and 3 full 61-clue packs.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "gate": "node scripts/party-readiness-gate.mjs"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2"
+  }
+}

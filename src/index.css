@@ -1,0 +1,91 @@
+/* ============================================================================
+   Holiday Jeopardy! — Global Base Tokens & Resets
+   Prime-Time Holiday Studio Design System
+   ============================================================================ */
+
+:root {
+  /* Broadcast Typography Stacks */
+  --font-display: 'Oswald', 'Bebas Neue', 'Arial Narrow', 'Impact', sans-serif;
+  --font-marquee: 'Bebas Neue', 'Oswald', 'Impact', sans-serif;
+  --font-clue: 'Libre Baskerville', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Iconic Jeopardy Royal Sapphire Studio Palette */
+  --jp-obsidian: #020412;
+  --jp-void: #040826;
+  --jp-navy-deep: #060d3d;
+  --jp-sapphire-dark: #07125c;
+  --jp-sapphire-mid: #0a1a7a;
+  --jp-sapphire-royal: #060ce9;
+  --jp-sapphire-bright: #1932ff;
+  --jp-sapphire-glow: #4d7bff;
+
+  /* Brushed Metallic Studio Gold */
+  --gold-ivory: #fffbe6;
+  --gold-highlight: #ffea8a;
+  --gold-bright: #f6c945;
+  --gold-metallic: #d49b24;
+  --gold-deep: #9e6d0b;
+  --gold-bronze: #6b4506;
+
+  /* Subtle Prime-Time Holiday Studio Accents */
+  --holiday-crimson: #c81e32;
+  --holiday-crimson-bright: #f43f5e;
+  --holiday-emerald: #0f766e;
+  --holiday-emerald-bright: #10b981;
+  --holiday-tungsten: #ffd479;
+  --holiday-ice: #bae6fd;
+
+  /* Broadcast Semantic Feedback */
+  --status-correct: #10b981;
+  --status-wrong: #ef4444;
+  --status-negative: #ff6b7a;
+  --status-warn: #f59e0b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--jp-obsidian);
+  color: #ffffff;
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font-family: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-flake,
+  .spotlight-beam,
+  .confetti-ribbon,
+  .bokeh-orb {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
