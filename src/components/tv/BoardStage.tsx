@@ -299,6 +299,15 @@ export function BoardStage({
           {!isPureTv && (
             <div className="board-solo-tools" onClick={(e) => e.stopPropagation()}>
               <button
+                id="board-home-btn"
+                type="button"
+                className="solo-mini-btn"
+                onClick={game.goToTitle}
+                title="Return to Home / Title Screen"
+              >
+                Home
+              </button>
+              <button
                 id="board-open-host-btn"
                 type="button"
                 className="solo-mini-btn is-gold"

@@ -411,6 +411,17 @@ export function HostConsole({
         <div className="hc-topbar-row hc-topbar-sub">
           <div className="hc-flow-nav">
             <button
+              id="hc-home-btn"
+              type="button"
+              className={`hc-btn hc-btn-xs ${
+                state.screen === 'title' ? 'hc-btn-gold' : 'hc-btn-subtle'
+              }`}
+              onClick={game.goToTitle}
+              title="Return to Home / Title Screen (preserves scores & board progress)"
+            >
+              🏠 Home
+            </button>
+            <button
               id="hc-packs-btn"
               type="button"
               className="hc-btn hc-btn-subtle hc-btn-xs"
@@ -716,6 +727,11 @@ export function HostConsole({
                           className="hc-team-name-input"
                           value={team.name}
                           onChange={(e) => game.setTeamName(team.id, e.target.value)}
+                          onBlur={(e) => {
+                            if (!e.target.value.trim()) {
+                              game.setTeamName(team.id, `TEAM ${team.id}`);
+                            }
+                          }}
                           onClick={(e) => e.stopPropagation()}
                           onKeyDown={(e) => {
                             e.stopPropagation();
@@ -1864,6 +1880,11 @@ export function HostConsole({
                           className="hc-sidebar-name-input"
                           value={team.name}
                           onChange={(e) => game.setTeamName(team.id, e.target.value)}
+                          onBlur={(e) => {
+                            if (!e.target.value.trim()) {
+                              game.setTeamName(team.id, `TEAM ${team.id}`);
+                            }
+                          }}
                           onClick={(e) => e.stopPropagation()}
                           onKeyDown={(e) => {
                             e.stopPropagation();

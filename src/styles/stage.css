@@ -3757,3 +3757,652 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ============================================================================
+   12. CRISP 4K CLASSIC ROYAL BLUE & BRUSHED GOLD JEOPARDY BROADCAST THEME
+   Authentic iconic Jeopardy sapphire & gold palette with razor-sharp rendering
+   ============================================================================ */
+
+.stage-viewport,
+.tv-stage-viewport {
+  background: radial-gradient(circle at 50% 42%, #08165c 0%, #020518 100%);
+}
+
+.broadcast-stage,
+.tv-broadcast-stage {
+  background-color: #040a2e;
+  box-shadow:
+    0 0 80px rgba(0, 0, 0, 0.92),
+    0 0 0 1px rgba(255, 212, 73, 0.28);
+}
+
+/* Crisp Studio Backdrop Grading (No Muddy Fog, Crisp Golden-Arch Studio) */
+.studio-photo-plate {
+  filter: saturate(1.1) contrast(1.06) brightness(0.92);
+}
+
+.studio-backdrop.variant-board .studio-photo-plate {
+  filter: saturate(1.06) contrast(1.05) brightness(0.68);
+}
+
+.studio-backdrop.variant-intermission .studio-photo-plate {
+  filter: saturate(1.12) contrast(1.05) brightness(0.76);
+}
+
+.studio-cyclorama {
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(6, 18, 86, 0.42) 0%,
+    rgba(3, 9, 44, 0.28) 64%,
+    rgba(2, 5, 22, 0.68) 100%
+  );
+}
+
+.studio-backdrop.variant-board .studio-cyclorama {
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(4, 12, 56, 0.56) 0%,
+    rgba(3, 8, 38, 0.42) 72%,
+    rgba(2, 4, 18, 0.74) 100%
+  );
+}
+
+/* Home / Title Stage — Iconic Royal Sapphire & Brushed Gold Plaque */
+.title-logo-plaque {
+  border-radius: 1.35cqw;
+  border: 0.22cqw solid #ffd449;
+  background:
+    linear-gradient(175deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 38%, transparent 39%),
+    linear-gradient(180deg, #102ec8 0%, #071996 54%, #040e5e 100%);
+  backdrop-filter: none;
+  box-shadow:
+    0 1.6cqw 4.2cqw rgba(0, 0, 0, 0.84),
+    0 0 0 0.35cqw rgba(3, 8, 36, 0.85),
+    0 0 0 0.46cqw rgba(255, 212, 73, 0.35),
+    inset 0 0.15cqw 0 rgba(255, 255, 255, 0.3),
+    inset 0 -0.25cqw 0.6cqw rgba(2, 5, 28, 0.72);
+}
+
+.title-iridescent-edge {
+  background: linear-gradient(90deg, transparent, #ffea8a, #ffffff, #ffea8a, transparent);
+  height: 0.16cqw;
+  opacity: 0.9;
+}
+
+.title-kicker-ribbon {
+  background: linear-gradient(180deg, rgba(168, 22, 44, 0.94) 0%, rgba(114, 12, 28, 0.96) 100%);
+  border: 0.1cqw solid rgba(255, 212, 73, 0.72);
+  color: #fffbeb;
+  font-family: var(--font-display);
+  letter-spacing: 0.18em;
+}
+
+.title-kicker-dot {
+  background: #ffd449;
+  box-shadow: 0 0 0.5cqw #ffd449;
+}
+
+.title-wordmark-holiday {
+  font-family: var(--font-display);
+  color: #ffffff;
+  letter-spacing: 0.32em;
+  text-shadow: 0 0.14cqw 0 #020624;
+}
+
+/* Crisp Solid Radiant Gold Wordmark (Zero Fuzzy Filter Smear) */
+.title-wordmark-jeopardy {
+  font-family: var(--font-marquee);
+  font-size: 9.2cqw;
+  letter-spacing: 0.05em;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #ffd54f;
+  filter: none;
+  text-shadow:
+    0 0.24cqw 0 #9a6706,
+    0 0.42cqw 0 #030726,
+    0 0.65cqw 1.3cqw rgba(0, 0, 0, 0.72);
+}
+
+.title-pack-preview {
+  background: rgba(4, 11, 52, 0.86);
+  border: 0.1cqw solid rgba(255, 212, 73, 0.42);
+  backdrop-filter: none;
+}
+
+.title-pack-title {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.title-pack-subtitle {
+  color: #cfe0ff;
+}
+
+.title-cat-chip {
+  background: rgba(7, 22, 108, 0.86);
+  border: 0.09cqw solid rgba(255, 212, 73, 0.36);
+  color: #eef4ff;
+}
+
+.title-cat-chip-dot {
+  background: #ffd449;
+  box-shadow: none;
+}
+
+/* Home Screen Team Pills + 2/3/4 Teams Selector */
+.title-roster-pill {
+  background: linear-gradient(180deg, #0d2380 0%, #05114d 100%);
+  border: 0.12cqw solid rgba(255, 212, 73, 0.48);
+  backdrop-filter: none;
+  box-shadow: 0 0.5cqw 1.4cqw rgba(0, 0, 0, 0.65);
+}
+
+.title-roster-pill.is-editable:hover,
+.title-roster-pill.is-editing {
+  border-color: #ffd449;
+  box-shadow: 0 0 0 0.14cqw rgba(255, 212, 73, 0.32), 0 0.6cqw 1.6cqw rgba(0, 0, 0, 0.72);
+}
+
+.title-roster-input,
+.title-roster-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.title-roster-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1cqw;
+  margin-top: 0.35cqw;
+}
+
+.title-team-count-pills {
+  display: inline-flex;
+  padding: 0.16cqw;
+  border-radius: 999px;
+  background: rgba(4, 11, 52, 0.88);
+  border: 0.09cqw solid rgba(255, 212, 73, 0.36);
+  gap: 0.18cqw;
+}
+
+.title-count-btn {
+  padding: 0.24cqw 0.78cqw;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #bcd3ff;
+  font-family: var(--font-ui);
+  font-size: 0.82cqw;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.title-count-btn:hover {
+  color: #ffffff;
+}
+
+.title-count-btn.is-active {
+  background: #ffd449;
+  color: #040b2e;
+}
+
+.title-roster-hint {
+  margin: 0;
+  font-size: 0.84cqw;
+  color: #ffea8a;
+  font-weight: 600;
+}
+
+.stage-gold-btn {
+  background: linear-gradient(180deg, #ffe885 0%, #ffd449 52%, #e0a318 100%);
+  color: #050d36;
+  border: 0.12cqw solid #fff6cc;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  box-shadow:
+    0 0.55cqw 1.6cqw rgba(0, 0, 0, 0.65),
+    0 0 1.4cqw rgba(255, 212, 73, 0.35);
+}
+
+.stage-gold-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-0.1cqw);
+}
+
+.title-cast-dock,
+.title-tv-standby,
+.stage-pill-btn {
+  background: rgba(5, 13, 60, 0.88);
+  border: 0.09cqw solid rgba(255, 212, 73, 0.38);
+  backdrop-filter: none;
+  color: #eef4ff;
+}
+
+.title-cast-btn {
+  background: rgba(11, 28, 122, 0.85);
+  border: 0.09cqw solid rgba(147, 197, 253, 0.36);
+  color: #ffffff;
+}
+
+.title-cast-btn.is-featured {
+  background: linear-gradient(180deg, #1b44f0 0%, #0d27a8 100%);
+  border-color: #ffd449;
+  color: #ffffff;
+}
+
+/* ============================================================================
+   BOARD STAGE — ICONIC CRISP 4K ROYAL BLUE & GOLD MONITOR WALL
+   ============================================================================ */
+
+.board-stage {
+  padding: 1cqw 1.8cqw 1.1cqw;
+}
+
+.board-top-bar {
+  background: linear-gradient(180deg, rgba(4, 12, 56, 0.92) 0%, rgba(3, 9, 42, 0.88) 100%);
+  border: 0.1cqw solid rgba(255, 212, 73, 0.38);
+  border-radius: 0.72cqw;
+  padding: 0.4cqw 0.95cqw;
+  backdrop-filter: none;
+}
+
+.board-pack-name {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.board-round-badge {
+  background: linear-gradient(180deg, #1432c8 0%, #07197c 100%);
+  border: 0.14cqw solid #ffd449;
+  color: #ffd54f;
+  font-family: var(--font-display);
+  letter-spacing: 0.14em;
+  box-shadow: 0 0 1.2cqw rgba(255, 212, 73, 0.26);
+}
+
+.board-round-badge.is-double {
+  background: linear-gradient(180deg, #ffd95e 0%, #d99714 100%);
+  color: #050d36;
+  border-color: #fff6c2;
+}
+
+.solo-mini-btn {
+  background: rgba(10, 26, 114, 0.9);
+  border: 0.09cqw solid rgba(147, 197, 253, 0.42);
+  color: #ffffff;
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.solo-mini-btn:hover {
+  border-color: #ffd449;
+  background: #1436d4;
+}
+
+.solo-mini-btn.is-gold {
+  background: linear-gradient(180deg, #ffe27a 0%, #f0b424 100%);
+  color: #040b2e;
+  border-color: #fff5c2;
+}
+
+.board-monitor-bezel {
+  padding: 0.48cqw;
+  border-radius: 0.9cqw;
+  background: #020516;
+  border: 0.2cqw solid #e8b830;
+  backdrop-filter: none;
+  box-shadow:
+    0 1.1cqw 3cqw rgba(0, 0, 0, 0.88),
+    0 0 0 0.22cqw rgba(2, 5, 22, 0.92),
+    inset 0 0 0.5cqw rgba(0, 0, 0, 0.95);
+}
+
+.board-monitor-grid {
+  gap: 0.36cqw;
+}
+
+.board-monitor-grid.cols-5 {
+  gap: 0.42cqw;
+}
+
+/* Crisp Royal Sapphire Category Headers */
+.board-category-cell {
+  border-radius: 0.38cqw;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 34%, transparent 35%),
+    linear-gradient(180deg, #102fd4 0%, #071b9e 58%, #041068 100%);
+  border: 0.1cqw solid rgba(147, 197, 253, 0.38);
+  border-bottom: 0.22cqw solid #ffd449;
+  backdrop-filter: none;
+  box-shadow:
+    inset 0 0.1cqw 0 rgba(255, 255, 255, 0.26),
+    inset 0 -0.18cqw 0.35cqw rgba(2, 5, 30, 0.72);
+}
+
+.board-category-cell::before {
+  display: none;
+}
+
+.board-category-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  text-shadow: 0.1cqw 0.14cqw 0 #020624;
+}
+
+/* Crisp Iconic Royal Blue Dollar Tiles */
+.board-clue-tile {
+  border-radius: 0.36cqw;
+  backdrop-filter: none;
+}
+
+.board-clue-tile.is-available {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 32%, transparent 33%),
+    linear-gradient(180deg, #1233e0 0%, #071cb2 54%, #05127a 100%);
+  border: 0.1cqw solid rgba(147, 197, 253, 0.32);
+  box-shadow:
+    inset 0 0.1cqw 0 rgba(255, 255, 255, 0.24),
+    inset 0 -0.2cqw 0.4cqw rgba(2, 5, 32, 0.75);
+}
+
+.board-clue-tile.is-interactive:hover,
+.board-clue-tile.is-interactive:focus-visible {
+  border-color: #ffd449;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, transparent 40%),
+    linear-gradient(180deg, #1a40ff 0%, #0a24d6 60%, #061692 100%);
+  box-shadow:
+    0 0 1.2cqw rgba(255, 212, 73, 0.55),
+    inset 0 0.12cqw 0 rgba(255, 255, 255, 0.36);
+}
+
+/* Razor-Sharp Solid Radiant Gold Dollar Numerals (Zero Blurry Drop-Shadow Filter) */
+.board-tile-dollar {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 3.95cqw;
+  letter-spacing: 0.015em;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #ffd54f;
+  filter: none;
+  text-shadow:
+    0.14cqw 0.2cqw 0 #020624,
+    0 0.28cqw 0.55cqw rgba(0, 0, 0, 0.65);
+}
+
+.board-monitor-grid.cols-5 .board-tile-dollar {
+  font-size: 4.35cqw;
+}
+
+.board-clue-tile.is-used {
+  background: linear-gradient(180deg, #040b30 0%, #02061c 100%);
+  border: 0.09cqw solid rgba(45, 76, 168, 0.24);
+  box-shadow: inset 0 0.2cqw 0.5cqw rgba(0, 0, 0, 0.85);
+}
+
+/* Classic Illuminated Royal-Navy & Gold Contestant Podiums */
+.studio-podium {
+  border-radius: 0.72cqw;
+  background: linear-gradient(180deg, #0c2280 0%, #06124f 58%, #03092c 100%);
+  border: 0.14cqw solid rgba(255, 212, 73, 0.45);
+  backdrop-filter: none;
+  box-shadow:
+    0 0.7cqw 1.8cqw rgba(0, 0, 0, 0.8),
+    inset 0 0.1cqw 0 rgba(255, 255, 255, 0.2);
+}
+
+.studio-podium.has-board-control {
+  border-color: #ffd449;
+  border-width: 0.2cqw;
+  box-shadow:
+    0 0 1.8cqw rgba(255, 212, 73, 0.52),
+    0 0.8cqw 2cqw rgba(0, 0, 0, 0.84),
+    inset 0 0.14cqw 0 rgba(255, 245, 196, 0.36);
+}
+
+.podium-control-crown {
+  background: linear-gradient(180deg, #ffe885 0%, #f5be26 100%);
+  color: #040b2e;
+  border: 0.09cqw solid #ffffff;
+  font-family: var(--font-display);
+  letter-spacing: 0.1em;
+}
+
+.podium-team-name,
+.podium-name-input {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.podium-score-window {
+  background: linear-gradient(180deg, #030826 0%, #061142 100%);
+  border: 0.09cqw solid rgba(147, 197, 253, 0.28);
+}
+
+.podium-score-value {
+  font-family: var(--font-display);
+  color: #ffffff;
+  text-shadow: 0.12cqw 0.16cqw 0 #02051a;
+}
+
+/* ============================================================================
+   CLUE OVERLAY — ICONIC CRISP ROYAL BLUE FULL-SCREEN CLUE CARD
+   ============================================================================ */
+
+.clue-card-backdrop {
+  background: rgba(2, 6, 28, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.clue-stage-frame {
+  border-radius: 1.1cqw;
+  border: 0.22cqw solid #ffd449;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 24%),
+    linear-gradient(180deg, #0f2ccf 0%, #07199c 55%, #040e60 100%);
+  backdrop-filter: none;
+  box-shadow:
+    0 1.8cqw 4.8cqw rgba(0, 0, 0, 0.9),
+    0 0 0 0.32cqw rgba(2, 6, 26, 0.9),
+    inset 0 0.14cqw 0 rgba(255, 255, 255, 0.26);
+}
+
+.clue-top-ribbon {
+  background: rgba(3, 10, 48, 0.65);
+  border-bottom: 0.14cqw solid rgba(255, 212, 73, 0.55);
+}
+
+.clue-category-label {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.clue-value-badge {
+  background: rgba(4, 11, 52, 0.9);
+  border: 0.12cqw solid #ffd449;
+  color: #ffd54f;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+/* Iconic Crisp ALL-CAPS Broadcast Serif Clue Text */
+.clue-broadcast-text {
+  font-family: var(--font-clue);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.38;
+  color: #ffffff;
+  text-shadow: 0.14cqw 0.18cqw 0 #020624;
+}
+
+.clue-answer-banner {
+  background: linear-gradient(180deg, #064e3b 0%, #022c22 100%);
+  border: 0.16cqw solid #ffd449;
+}
+
+.clue-answer-kicker {
+  color: #ffd54f;
+  font-family: var(--font-display);
+  letter-spacing: 0.18em;
+}
+
+.clue-answer-text {
+  font-family: var(--font-display);
+  color: #ffffff;
+}
+
+.clue-funfact-ticker {
+  background: rgba(3, 9, 44, 0.88);
+  border: 0.09cqw solid rgba(255, 212, 73, 0.38);
+  color: #eef4ff;
+}
+
+/* Classic Radiant Gold & Sapphire Daily Double Splash */
+.dd-splash-backdrop .dd-photo-burst {
+  opacity: 0.92;
+  filter: saturate(1.12) contrast(1.06);
+}
+
+.dd-splash-content {
+  background: radial-gradient(ellipse at 50% 50%, rgba(4, 11, 52, 0.78) 0%, rgba(4, 11, 52, 0.25) 70%, transparent 100%);
+}
+
+.dd-splash-title {
+  font-family: var(--font-marquee);
+  color: #ffd54f;
+  filter: none;
+  text-shadow:
+    0 0.28cqw 0 #9a6706,
+    0 0.48cqw 0 #020624,
+    0 0.8cqw 1.6cqw rgba(0, 0, 0, 0.85);
+}
+
+.dd-word-daily {
+  color: #ffffff;
+}
+
+.dd-word-double {
+  color: #ffd54f;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+}
+
+.dd-wager-card,
+.fj-podium-card,
+.intermission-hero,
+.finale-podium-card {
+  background: linear-gradient(180deg, #0e279e 0%, #06135c 100%);
+  border: 0.16cqw solid rgba(255, 212, 73, 0.72);
+  backdrop-filter: none;
+  box-shadow: 0 1.2cqw 3.2cqw rgba(0, 0, 0, 0.84);
+}
+
+.broadcast-toast-card {
+  background: linear-gradient(180deg, #0f29a8 0%, #051152 100%);
+  border: 0.14cqw solid #ffd449;
+  backdrop-filter: none;
+  box-shadow: 0 0.8cqw 2.4cqw rgba(0, 0, 0, 0.84);
+}
+
+/* Responsive Portrait Mobile Support (Prevents Tiny Letterboxed Home Screen on Phones) */
+@media (max-width: 720px) and (orientation: portrait) {
+  .stage-viewport,
+  .tv-stage-viewport {
+    align-items: stretch;
+    justify-content: flex-start;
+    overflow-y: auto;
+  }
+
+  .broadcast-stage,
+  .tv-broadcast-stage {
+    aspect-ratio: auto;
+    width: 100vw;
+    min-height: 100dvh;
+    height: auto;
+    container-type: inline-size;
+    overflow-y: auto;
+  }
+
+  .title-stage {
+    padding: 16px 14px 28px;
+    gap: 16px;
+    justify-content: flex-start;
+  }
+
+  .title-logo-plaque {
+    padding: 20px 16px;
+    width: 100%;
+  }
+
+  .title-wordmark-holiday {
+    font-size: 16px;
+  }
+
+  .title-wordmark-jeopardy {
+    font-size: 48px;
+  }
+
+  .title-pack-title,
+  .title-pack-subtitle,
+  .title-cat-chip,
+  .title-roster-input,
+  .title-count-btn,
+  .stage-gold-btn,
+  .title-cast-btn {
+    font-size: 13px;
+  }
+
+  .title-roster-bar {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .title-roster-pill {
+    width: 100%;
+    padding: 10px 14px;
+  }
+
+  .title-roster-input {
+    width: 100% !important;
+  }
+
+  .stage-gold-btn {
+    padding: 12px 26px;
+    font-size: 16px;
+  }
+
+  .title-cast-dock {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 10px;
+    gap: 8px;
+  }
+}
+

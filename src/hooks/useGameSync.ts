@@ -537,10 +537,18 @@ function loadPersistedState(): GameState {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return createInitialGameState(savedCustom);
     const parsed = JSON.parse(raw);
-    return sanitizeGameState(parsed, GAME_PACKS, {
+    const sanitized = sanitizeGameState(parsed, GAME_PACKS, {
       preserveTransient: false,
       fallbackCustomPacks: savedCustom,
     });
+    // Always land cleanly on the Home/Title screen on a fresh load (progress is preserved for Resume Show;
+    // if a live Host tab is already open, BroadcastChannel STATE_UPDATE immediately syncs the live screen).
+    return {
+      ...sanitized,
+      screen: 'title',
+      activeClue: null,
+      intermission: false,
+    };
   } catch {
     return createInitialGameState(savedCustom);
   }
@@ -1350,9 +1358,7 @@ export function useGameSync(viewMode: ViewMode): GameController {
       }
       commitState((prev) => ({
         ...prev,
-        teams: prev.teams.map((t) =>
-          t.id === teamId ? { ...t, name: cleaned || DEFAULT_TEAMS[teamId - 1].name } : t
-        ),
+        teams: prev.teams.map((t) => (t.id === teamId ? { ...t, name: cleaned } : t)),
       }));
     },
     [commitState]

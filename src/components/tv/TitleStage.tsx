@@ -310,7 +310,23 @@ export function TitleStage({ game, onOpenPackPicker }: TitleStageProps) {
           ))}
         </div>
         {!isPureTv && (
-          <div className="title-roster-hint">Click any team name to customize</div>
+          <div className="title-roster-controls" onClick={(e) => e.stopPropagation()}>
+            <div className="title-team-count-pills" role="radiogroup" aria-label="Number of teams">
+              {([2, 3, 4] as const).map((cnt) => (
+                <button
+                  key={cnt}
+                  type="button"
+                  role="radio"
+                  aria-checked={state.teamCount === cnt}
+                  className={`title-count-btn ${state.teamCount === cnt ? 'is-active' : ''}`}
+                  onClick={() => game.setTeamCount(cnt)}
+                >
+                  {cnt} Teams
+                </button>
+              ))}
+            </div>
+            <span className="title-roster-hint">Click any team name to edit</span>
+          </div>
         )}
       </div>
 

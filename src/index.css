@@ -1,60 +1,57 @@
 /* ============================================================================
    Holiday Jeopardy! — Global Base Tokens & Resets
-   2026 Spatial Obsidian & Liquid Glass Broadcast System
+   Crisp 4K Classic Royal Blue & Brushed Gold Prime-Time Broadcast System
    ============================================================================ */
 
 :root {
-  /* 2026 Modern Broadcast Typography */
-  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-marquee: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-clue: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Classic Broadcast Jeopardy Typography (Crisp 4K Stacks) */
+  --font-display: 'Oswald', 'Arial Narrow', 'Impact', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-marquee: 'Bebas Neue', 'Oswald', 'Impact', sans-serif;
+  --font-clue: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Spatial Obsidian & Smoked Glass Palette */
-  --obsidian-void: #05060b;
-  --obsidian-base: #080a12;
-  --obsidian-elevated: #0e1322;
-  --obsidian-panel: rgba(15, 19, 32, 0.68);
-  --obsidian-panel-strong: rgba(12, 16, 28, 0.84);
-  --obsidian-panel-hover: rgba(24, 30, 50, 0.78);
-  --glass-border: rgba(255, 255, 255, 0.13);
-  --glass-border-strong: rgba(255, 255, 255, 0.24);
-  --glass-specular: rgba(255, 255, 255, 0.08);
+  /* Iconic Jeopardy Royal Sapphire Studio Palette */
+  --jp-obsidian: #020518;
+  --jp-void: #040a2e;
+  --jp-navy-deep: #06104a;
+  --jp-sapphire-dark: #061475;
+  --jp-sapphire-mid: #081ba8;
+  --jp-sapphire-royal: #071ec4;
+  --jp-sapphire-bright: #1637e8;
+  --jp-sapphire-glow: #4d7bff;
 
-  /* Compatibility Aliases */
-  --jp-obsidian: #05060b;
-  --jp-void: #080a12;
+  /* Crisp Brushed Metallic Gold */
+  --gold-ivory: #fffbeb;
+  --gold-highlight: #ffea8a;
+  --gold-bright: #ffd449;
+  --gold-metallic: #e0a822;
+  --gold-deep: #a8750b;
 
-  /* Luminous Platinum & Soft Champagne Accents */
+  /* Compatibility Tokens */
+  --obsidian-void: #020518;
+  --obsidian-base: #040a2e;
+  --obsidian-elevated: #081554;
+  --obsidian-panel: rgba(6, 16, 74, 0.88);
+  --obsidian-panel-strong: rgba(4, 11, 52, 0.94);
+  --obsidian-panel-hover: rgba(14, 34, 138, 0.94);
+  --glass-border: rgba(255, 212, 73, 0.34);
+  --glass-border-strong: rgba(255, 224, 125, 0.72);
+  --glass-specular: rgba(255, 255, 255, 0.14);
   --platinum-pure: #ffffff;
-  --platinum-soft: #f1f5f9;
-  --platinum-muted: #94a3b8;
+  --platinum-soft: #eef4ff;
+  --platinum-muted: #a6bee8;
   --champagne-ivory: #fffbeb;
-  --champagne-light: #fef3c7;
-  --champagne-bright: #f8d888;
-  --champagne-warm: #fbbf24;
-  --champagne-deep: #d97706;
-
-  /* Per-Category Modern Luminous Accent Palette */
-  --col-1: #fb7185; /* Rose */
-  --col-2: #a78bfa; /* Electric Violet */
-  --col-3: #38bdf8; /* Ice Cyan */
-  --col-4: #fbbf24; /* Warm Champagne/Amber */
-  --col-5: #34d399; /* Emerald Mint */
-  --col-6: #818cf8; /* Indigo */
-
-  /* Modern Holiday Studio Accents */
-  --holiday-rose: #fb7185;
-  --holiday-emerald: #34d399;
-  --holiday-cyan: #38bdf8;
-  --holiday-violet: #a78bfa;
+  --champagne-light: #ffea8a;
+  --champagne-bright: #ffd449;
+  --champagne-warm: #f5b82e;
+  --champagne-deep: #b87c0c;
 
   /* Broadcast Semantic Feedback */
-  --status-correct: #34d399;
-  --status-wrong: #fb7185;
-  --status-negative: #fda4af;
-  --status-warn: #fbbf24;
+  --status-correct: #10b981;
+  --status-wrong: #ef4444;
+  --status-negative: #ff7383;
+  --status-warn: #f59e0b;
 }
 
 *,
@@ -70,12 +67,12 @@ body,
   padding: 0;
   width: 100%;
   height: 100%;
-  background-color: var(--obsidian-void);
-  color: var(--platinum-pure);
+  background-color: var(--jp-obsidian);
+  color: #ffffff;
   font-family: var(--font-ui);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  text-rendering: geometricPrecision;
 }
 
 button,

@@ -10,7 +10,6 @@ import { ClueOverlay } from './components/tv/ClueOverlay';
 import { FinaleStage } from './components/tv/FinaleStage';
 import { FinalJeopardyStage } from './components/tv/FinalJeopardyStage';
 import { IntermissionStage } from './components/tv/IntermissionStage';
-import { StageBackdrop } from './components/tv/StageBackdrop';
 import { TitleStage } from './components/tv/TitleStage';
 import { getInitialViewMode, useGameSync } from './hooks/useGameSync';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
@@ -151,23 +150,11 @@ export function App() {
   }
 
   // TV Broadcast Stage (?view=tv) & Solo All-in-One Stage (/)
-  const backdropVariant = game.state.intermission
-    ? 'intermission'
-    : game.state.screen === 'final-jeopardy'
-      ? 'final'
-      : game.state.screen;
-
   return (
     <div
       className={`stage-viewport ${game.isPureTv ? 'is-tv-viewport' : ''}`}
       onPointerDown={handleStageAudioUnlock}
     >
-      <StageBackdrop
-        snowEnabled={game.state.snowEnabled}
-        variant={backdropVariant}
-        accentColor={game.currentPack.themeAccent}
-      />
-
       <div className={`broadcast-stage ${game.isPureTv ? 'is-pure-tv-stage' : ''}`}>
         {game.state.screen === 'title' && (
           <TitleStage game={game} onOpenPackPicker={() => setShowPackPicker(true)} />

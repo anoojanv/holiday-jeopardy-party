@@ -3756,3 +3756,118 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================================
+   CRISP 4K CLASSIC ROYAL-NAVY & BRUSHED GOLD HOST CONSOLE THEME
+   ============================================================================ */
+
+.hc-shell {
+  background: radial-gradient(circle at 20% 0%, #0c1f6e 0%, #040b29 58%, #020516 100%);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.hc-topbar,
+.hc-panel,
+.hc-launch-card,
+.hc-board-deck,
+.hc-clue-deck,
+.hc-fj-deck {
+  background: linear-gradient(180deg, rgba(9, 23, 82, 0.94) 0%, rgba(5, 13, 50, 0.96) 100%);
+  border-color: rgba(255, 212, 73, 0.26);
+}
+
+.hc-logo-mark {
+  background: linear-gradient(180deg, #ffe27a 0%, #e6a819 100%);
+  color: #040b2e;
+  font-family: 'Oswald', sans-serif;
+}
+
+.hc-brand-title,
+.hc-launch-title,
+.hc-grid-cat-title,
+.hc-tile-value,
+.hc-sb-score-btn {
+  font-family: 'Oswald', 'Inter', sans-serif;
+}
+
+.hc-grid-cat-cell {
+  background: linear-gradient(180deg, #102fd4 0%, #071992 100%);
+  border: 1px solid rgba(147, 197, 253, 0.36);
+  border-bottom: 2px solid #ffd449;
+}
+
+.hc-grid-cat-cell::before {
+  display: none;
+}
+
+.hc-grid-tile-wrap {
+  background: linear-gradient(180deg, #102cc4 0%, #07177a 100%);
+  border: 1px solid rgba(147, 197, 253, 0.3);
+}
+
+.hc-grid-tile-wrap:hover:not(.is-used) {
+  border-color: #ffd449;
+  background: linear-gradient(180deg, #183cf0 0%, #0a209e 100%);
+  box-shadow: 0 4px 16px rgba(255, 212, 73, 0.28);
+}
+
+.hc-grid-tile-wrap.is-dd {
+  border-color: #ffd449;
+  background: linear-gradient(160deg, rgba(133, 88, 12, 0.85) 0%, #0a1f86 72%);
+}
+
+.hc-grid-tile-wrap.is-used {
+  background: rgba(4, 10, 40, 0.72);
+  border-color: rgba(71, 106, 194, 0.22);
+}
+
+.hc-tile-value {
+  color: #ffd54f;
+  text-shadow: 0 1px 0 #020624;
+}
+
+.hc-tile-dd-badge {
+  background: linear-gradient(180deg, #ffe680 0%, #eab308 100%);
+  color: #040b2e;
+}
+
+.hc-sidebar-team-card,
+.hc-launch-team-card,
+.hc-judge-card {
+  background: linear-gradient(180deg, rgba(12, 30, 106, 0.88) 0%, rgba(6, 16, 62, 0.94) 100%);
+  border-color: rgba(147, 197, 253, 0.28);
+}
+
+.hc-sidebar-team-card.is-controlling {
+  border-color: #ffd449;
+  box-shadow: 0 0 0 1px rgba(255, 212, 73, 0.32);
+}
+
+.hc-sidebar-name-input,
+.hc-team-name-input {
+  font-family: 'Oswald', 'Inter', sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.hc-sidebar-name-input:hover,
+.hc-sidebar-name-input:focus,
+.hc-team-name-input:hover,
+.hc-team-name-input:focus {
+  background: rgba(4, 10, 42, 0.85);
+  border-color: #ffd449;
+}
+
+.hc-btn-gold {
+  background: linear-gradient(180deg, #ffe680 0%, #f5be26 100%);
+  color: #040b2e;
+  border-color: #fff6c2;
+}
+
+.hc-btn-primary {
+  background: linear-gradient(180deg, #1b42f0 0%, #0d26a8 100%);
+  border-color: rgba(255, 212, 73, 0.55);
+  color: #ffffff;
+}
+
