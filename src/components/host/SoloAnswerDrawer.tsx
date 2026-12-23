@@ -1,11 +1,31 @@
+import { type CSSProperties } from 'react';
 import { clueKey } from '../../hooks/useGameSync';
-import type { GameController } from '../../types/game';
+import type { GameController, TeamId } from '../../types/game';
 
 export interface SoloAnswerDrawerProps {
   open: boolean;
   game: GameController;
   onClose: () => void;
 }
+
+const DRAWER_TEAM_SWATCHES = [
+  '#f43f5e',
+  '#10b981',
+  '#38bdf8',
+  '#f59e0b',
+  '#a855f7',
+  '#06b6d4',
+  '#ec4899',
+];
+
+const DRAWER_COL_ACCENTS = [
+  '#fb7185',
+  '#a78bfa',
+  '#38bdf8',
+  '#fbbf24',
+  '#34d399',
+  '#818cf8',
+];
 
 function formatMoney(amount: number): string {
   const abs = Math.abs(Math.round(amount)).toLocaleString('en-US');
@@ -17,6 +37,17 @@ export function SoloAnswerDrawer({ open, game, onClose }: SoloAnswerDrawerProps)
 
   const { state, currentPack, currentBoard, activeTeams } = game;
   const activeClue = state.activeClue;
+
+  const cycleTeamColor = (teamId: TeamId, currentColor: string) => {
+    const idx = DRAWER_TEAM_SWATCHES.findIndex(
+      (c) => c.toLowerCase() === currentColor.toLowerCase()
+    );
+    const nextColor =
+      idx === -1
+        ? DRAWER_TEAM_SWATCHES[teamId % DRAWER_TEAM_SWATCHES.length]
+        : DRAWER_TEAM_SWATCHES[(idx + 1) % DRAWER_TEAM_SWATCHES.length];
+    game.setTeamColor(teamId, nextColor);
+  };
 
   // Locate Daily Doubles in the active board
   const dailyDoubles: Array<{
@@ -80,6 +111,54 @@ export function SoloAnswerDrawer({ open, game, onClose }: SoloAnswerDrawerProps)
         >
           ✕
         </button>
+      </div>
+
+      {/* QUICK RENAME TEAMS (Single-screen host convenience) */}
+      <div className="drawer-section drawer-rename-section">
+        <div className="drawer-rename-head">
+          <span className="hc-mini-label">QUICK RENAME TEAMS</span>
+          <span className="drawer-rename-hint">Syncs live</span>
+        </div>
+        <div className="drawer-rename-grid">
+          {activeTeams.map((team) => (
+            <div
+              key={team.id}
+              className="drawer-rename-pill"
+              style={{ '--team-accent': team.color } as CSSProperties}
+            >
+              <button
+                type="button"
+                className="drawer-color-dot"
+                style={{ backgroundColor: team.color }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  cycleTeamColor(team.id, team.color);
+                }}
+                title={`Change Team ${team.id} color`}
+                aria-label={`Change Team ${team.id} color`}
+              />
+              <input
+                type="text"
+                className="drawer-team-name-input"
+                value={team.name}
+                onChange={(e) => game.setTeamName(team.id, e.target.value)}
+                onClick={(e) => e.stopPropagation()}
+                onKeyDown={(e) => {
+                  e.stopPropagation();
+                  if (e.key === 'Enter' || e.key === 'Escape') {
+                    e.currentTarget.blur();
+                  }
+                }}
+                maxLength={24}
+                placeholder={`Team ${team.id}`}
+                aria-label={`Edit Team ${team.id} name`}
+              />
+              <span className="drawer-edit-pencil" aria-hidden="true">
+                ✏️
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* ACTIVE CLUE PEEK */}
@@ -238,7 +317,15 @@ export function SoloAnswerDrawer({ open, game, onClose }: SoloAnswerDrawerProps)
               if (remainingInCat.length === 0) return null;
 
               return (
-                <div key={cat.id} className="drawer-cat-block">
+                <div
+                  key={cat.id}
+                  className="drawer-cat-block"
+                  style={
+                    {
+                      '--col-accent': DRAWER_COL_ACCENTS[catIdx % DRAWER_COL_ACCENTS.length],
+                    } as CSSProperties
+                  }
+                >
                   <div className="drawer-cat-name">{cat.title}</div>
                   {remainingInCat.map(({ clue, clueIdx }) => (
                     <button

@@ -21,13 +21,13 @@ interface ConfettiPiece {
 }
 
 const CONFETTI_PALETTE = [
-  '#f6c945',
-  '#ffea8a',
-  '#ffffff',
-  '#3b82f6',
-  '#10b981',
-  '#e11d48',
-  '#f59e0b',
+  '#f8fafc', // platinum
+  '#fbbf24', // champagne
+  '#a78bfa', // electric violet
+  '#38bdf8', // ice cyan
+  '#fb7185', // rose
+  '#34d399', // emerald mint
+  '#818cf8', // indigo
 ];
 
 function formatDollars(amount: number): string {
@@ -46,28 +46,26 @@ function ChampionCrownSvg() {
   return (
     <svg viewBox="0 0 64 44" className="finale-crown-svg" aria-hidden="true">
       <defs>
-        <linearGradient id="holidayCrownGold" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#fffbe6" />
-          <stop offset="50%" stopColor="#f6c945" />
-          <stop offset="100%" stopColor="#b87d14" />
+        <linearGradient id="modernCrownChampagne" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="48%" stopColor="#fef3c7" />
+          <stop offset="100%" stopColor="#fbbf24" />
         </linearGradient>
       </defs>
       <path
-        d="M6 34 L12 10 L24 22 L32 4 L40 22 L52 10 L58 34 Z"
-        fill="url(#holidayCrownGold)"
-        stroke="#ffffff"
-        strokeWidth="2.4"
+        d="M8 33 L13 11 L24.5 22 L32 6 L39.5 22 L51 11 L56 33 Z"
+        fill="url(#modernCrownChampagne)"
+        stroke="rgba(255,255,255,0.75)"
+        strokeWidth="1.8"
         strokeLinejoin="round"
       />
       <rect
-        x="7"
-        y="34"
-        width="50"
-        height="7"
-        rx="3"
-        fill="url(#holidayCrownGold)"
-        stroke="#ffffff"
-        strokeWidth="2.2"
+        x="9"
+        y="35"
+        width="46"
+        height="5"
+        rx="2.5"
+        fill="url(#modernCrownChampagne)"
       />
     </svg>
   );
@@ -102,7 +100,6 @@ function FinalePodiumCard({ entry, teamCount }: FinalePodiumCardProps) {
       style={{ ['--team-color' as string]: team.color } as React.CSSProperties}
     >
       <div className="finale-card-led" aria-hidden="true" />
-      <div className="podium-sheen" aria-hidden="true" />
 
       {isFirst ? (
         <div className="finale-champion-crest">
@@ -118,16 +115,15 @@ function FinalePodiumCard({ entry, teamCount }: FinalePodiumCardProps) {
         {formatDollars(animatedScore)}
       </div>
       <div className="finale-card-stat">
-        {team.cluesWon} {team.cluesWon === 1 ? 'CLUE WON' : 'CLUES WON'}
+        {team.cluesWon} {team.cluesWon === 1 ? 'clue won' : 'clues won'}
       </div>
     </div>
   );
 }
 
 /**
- * Celebratory Grand Finale TV Stage with falling studio confetti,
- * elevated 1st/2nd/3rd/4th podium rankings, Grand Champion banner,
- * and broadcast match awards.
+ * 2026 Awards-Show Grand Finale Stage with iridescent confetti,
+ * elevated spatial glass podiums, Grand Champion banner, and match awards.
  */
 export function FinaleStage({ game, onOpenPackPicker }: FinaleStageProps) {
   const { state, activeTeams, currentPack, isPureTv } = game;
@@ -154,17 +150,16 @@ export function FinaleStage({ game, onOpenPackPicker }: FinaleStageProps) {
 
   const championHeadline =
     champions.length === 0
-      ? 'THANKS FOR PLAYING!'
+      ? 'Thanks for Playing!'
       : isTie
-        ? `IT'S A HOLIDAY TIE! — ${champions.map((c) => c.team.name).join(' & ')}`
-        : `${champions[0].team.name} WINS HOLIDAY JEOPARDY!`;
+        ? `Holiday Tie — ${champions.map((c) => c.team.name).join(' & ')}`
+        : `${champions[0].team.name} Wins Holiday Jeopardy!`;
 
   const margin =
     !isTie && rankedTeams.length > 1
       ? Math.abs(rankedTeams[0].team.score - rankedTeams[1].team.score)
       : 0;
 
-  // Match Awards
   const mostCluesTeam = useMemo(() => {
     const best = [...activeTeams].sort((a, b) => b.cluesWon - a.cluesWon)[0];
     return best && best.cluesWon > 0 ? best : null;
@@ -175,7 +170,6 @@ export function FinaleStage({ game, onOpenPackPicker }: FinaleStageProps) {
     return best && best.biggestWin > 0 ? best : null;
   }, [activeTeams]);
 
-  // Classic Olympic visual arrangement for 3 teams: [2nd, 1st, 3rd]
   const visualOrder = useMemo<RankedTeam[]>(() => {
     if (rankedTeams.length === 3) {
       return [rankedTeams[1], rankedTeams[0], rankedTeams[2]];
@@ -184,15 +178,15 @@ export function FinaleStage({ game, onOpenPackPicker }: FinaleStageProps) {
   }, [rankedTeams]);
 
   const confetti = useMemo<ConfettiPiece[]>(() => {
-    return Array.from({ length: 52 }, (_, idx) => ({
+    return Array.from({ length: 48 }, (_, idx) => ({
       id: idx,
       leftPct: ((idx * 19 + 4) % 94) + 3,
       delaySec: (idx * 0.27) % 4.5,
-      durationSec: 3.4 + ((idx * 0.39) % 2.8),
+      durationSec: 3.6 + ((idx * 0.39) % 2.8),
       color: CONFETTI_PALETTE[idx % CONFETTI_PALETTE.length],
-      widthCqw: 0.48 + (idx % 4) * 0.14,
-      heightCqw: 1.15 + (idx % 3) * 0.38,
-      driftCqw: (idx % 2 === 0 ? 1 : -1) * (2.2 + (idx % 5) * 1.25),
+      widthCqw: 0.42 + (idx % 4) * 0.12,
+      heightCqw: 1.05 + (idx % 3) * 0.34,
+      driftCqw: (idx % 2 === 0 ? 1 : -1) * (2.0 + (idx % 5) * 1.1),
       spinDeg: (idx % 2 === 0 ? 1 : -1) * (220 + (idx % 4) * 85),
     }));
   }, []);
@@ -221,7 +215,7 @@ export function FinaleStage({ game, onOpenPackPicker }: FinaleStageProps) {
         </div>
       )}
 
-      {/* Celebratory Falling Studio Confetti */}
+      {/* Celebratory Falling Modern Confetti */}
       <div className="finale-confetti-layer" aria-hidden="true">
         {confetti.map((piece) => (
           <span
@@ -246,15 +240,13 @@ export function FinaleStage({ game, onOpenPackPicker }: FinaleStageProps) {
       {/* TOP GRAND CHAMPION HEADER */}
       <header className="finale-header">
         <span className="finale-kicker">
-          HOLIDAY JEOPARDY! • GRAND CHAMPIONSHIP STANDINGS
+          HOLIDAY JEOPARDY! · GRAND CHAMPIONSHIP STANDINGS
         </span>
         <div className="finale-champion-banner" role="status">
-          <span className="finale-banner-star" aria-hidden="true">
-            ♛
-          </span>
+          <div className="title-iridescent-edge" aria-hidden="true" />
           <h1 className="finale-champion-title">{championHeadline}</h1>
           {!isTie && margin > 0 && topScore > 0 && (
-            <span className="finale-margin-chip">BY {formatDollars(margin)}</span>
+            <span className="finale-margin-chip">+{formatDollars(margin)} margin</span>
           )}
         </div>
       </header>
@@ -270,28 +262,28 @@ export function FinaleStage({ game, onOpenPackPicker }: FinaleStageProps) {
         ))}
       </main>
 
-      {/* FUN BROADCAST MATCH AWARDS STRIP */}
+      {/* MODERN FROSTED GLASS MATCH AWARDS STRIP */}
       <section className="finale-awards-strip" aria-label="Match Awards">
         <div className="finale-award-chip">
-          <span className="award-chip-kicker">★ MOST CLUES WON</span>
+          <span className="award-chip-kicker">Most Clues Won</span>
           <span className="award-chip-value">
             {mostCluesTeam
               ? `${mostCluesTeam.name} (${mostCluesTeam.cluesWon})`
-              : 'EVERYONE PLAYED GREAT!'}
+              : 'Everyone played great!'}
           </span>
         </div>
 
         <div className="finale-award-chip">
-          <span className="award-chip-kicker">◆ BIGGEST SINGLE PLAY</span>
+          <span className="award-chip-kicker">Biggest Single Play</span>
           <span className="award-chip-value">
             {biggestPlayTeam
               ? `${biggestPlayTeam.name} (+${formatDollars(biggestPlayTeam.biggestWin)})`
-              : 'MERRY CHRISTMAS!'}
+              : 'Merry Christmas!'}
           </span>
         </div>
 
         <div className="finale-award-chip">
-          <span className="award-chip-kicker">✦ HOLIDAY PACK</span>
+          <span className="award-chip-kicker">Holiday Pack</span>
           <span className="award-chip-value">{currentPack.title}</span>
         </div>
       </section>
@@ -305,7 +297,7 @@ export function FinaleStage({ game, onOpenPackPicker }: FinaleStageProps) {
             className="stage-gold-btn finale-cta-btn"
             onClick={onOpenPackPicker}
           >
-            PLAY ANOTHER PACK
+            Play Another Pack
           </button>
           <button
             id="finale-new-game-btn"
@@ -313,7 +305,7 @@ export function FinaleStage({ game, onOpenPackPicker }: FinaleStageProps) {
             className="stage-sapphire-btn finale-cta-btn"
             onClick={() => game.startShow()}
           >
-            PLAY AGAIN
+            Play Again
           </button>
           <button
             id="finale-title-btn"
@@ -321,7 +313,7 @@ export function FinaleStage({ game, onOpenPackPicker }: FinaleStageProps) {
             className="solo-mini-btn finale-title-btn"
             onClick={() => game.goToTitle()}
           >
-            TITLE SCREEN
+            Title Screen
           </button>
         </footer>
       ) : (

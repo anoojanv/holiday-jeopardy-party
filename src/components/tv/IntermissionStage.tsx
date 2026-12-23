@@ -11,7 +11,7 @@ function formatDollars(amount: number): string {
 }
 
 /**
- * Warm festive commercial-break / cocoa intermission TV overlay.
+ * 2026 Minimalist Scandinavian Winter Penthouse Intermission TV Overlay.
  * Preserves the active board, clue, or Final Jeopardy state untouched underneath.
  */
 export function IntermissionStage({ game }: IntermissionStageProps) {
@@ -47,14 +47,15 @@ export function IntermissionStage({ game }: IntermissionStageProps) {
       <div className="intermission-content">
         <div className="intermission-on-air">
           <span className="intermission-live-dot" aria-hidden="true" />
-          <span>STUDIO BREAK • LIVE HOLIDAY SPECIAL</span>
+          <span>STUDIO BREAK · LIVE HOLIDAY SPECIAL</span>
         </div>
 
         <div className="intermission-hero">
+          <div className="title-iridescent-edge" aria-hidden="true" />
           <div className="intermission-crest">HOLIDAY JEOPARDY!</div>
-          <h2 className="intermission-headline">INTERMISSION — GRAB SOME COCOA!</h2>
+          <h2 className="intermission-headline">Intermission — Grab Some Cocoa</h2>
           <p className="intermission-subline">
-            WE&apos;LL BE RIGHT BACK • {currentPack.title.toUpperCase()}
+            We&apos;ll be right back · {currentPack.title}
           </p>
         </div>
 
@@ -94,7 +95,7 @@ export function IntermissionStage({ game }: IntermissionStageProps) {
               game.toggleIntermission(false);
             }}
           >
-            RETURN TO SHOW
+            Return to Show
           </button>
         )}
       </div>

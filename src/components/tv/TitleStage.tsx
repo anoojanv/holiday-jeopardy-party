@@ -1,10 +1,20 @@
-import type { GameController, ViewMode } from '../../types/game';
+import { useEffect, useState } from 'react';
+import type { GameController, TeamState, ViewMode } from '../../types/game';
 import { StageBackdrop } from './StageBackdrop';
 
 export interface TitleStageProps {
   game: GameController;
   onOpenPackPicker: () => void;
 }
+
+const COLUMN_ACCENTS = [
+  '#fb7185', // Rose
+  '#a78bfa', // Electric Violet
+  '#38bdf8', // Ice Cyan
+  '#fbbf24', // Warm Champagne
+  '#34d399', // Emerald Mint
+  '#818cf8', // Indigo
+] as const;
 
 function buildViewUrl(view: ViewMode): string {
   const url = new URL(window.location.href);
@@ -21,10 +31,122 @@ function formatDollars(amount: number): string {
   return amount < 0 ? `-$${abs}` : `$${abs}`;
 }
 
+interface EditableTitleTeamPillProps {
+  team: TeamState;
+  editable: boolean;
+  showScore: boolean;
+  onRename: (name: string) => void;
+}
+
+function EditableTitleTeamPill({
+  team,
+  editable,
+  showScore,
+  onRename,
+}: EditableTitleTeamPillProps) {
+  const [draft, setDraft] = useState(team.name);
+  const [isFocused, setIsFocused] = useState(false);
+
+  useEffect(() => {
+    if (!isFocused) {
+      setDraft(team.name);
+    }
+  }, [team.name, isFocused]);
+
+  const isNegative = team.score < 0;
+  const displayedName = isFocused ? draft : team.name;
+  const charLen = Math.min(24, Math.max(12, displayedName.length));
+
+  return (
+    <div
+      className={[
+        'title-roster-pill',
+        editable ? 'is-editable' : '',
+        isFocused ? 'is-editing' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+      style={{ ['--team-color' as string]: team.color } as React.CSSProperties}
+      onClick={(e) => {
+        if (editable) e.stopPropagation();
+      }}
+    >
+      <span className="title-roster-accent" aria-hidden="true" />
+      {editable ? (
+        <label className="title-roster-input-wrap" htmlFor={`title-team-name-input-${team.id}`}>
+          <span className="sr-only">Team {team.id} name</span>
+          <input
+            id={`title-team-name-input-${team.id}`}
+            type="text"
+            className="title-roster-input"
+            style={{ ['--name-chars' as string]: charLen } as React.CSSProperties}
+            value={displayedName}
+            maxLength={24}
+            aria-label={`Edit name for ${team.name}`}
+            title="Click to edit team name"
+            onFocus={(e) => {
+              setIsFocused(true);
+              setDraft(team.name);
+              e.currentTarget.select();
+            }}
+            onChange={(e) => {
+              const val = e.target.value.slice(0, 24);
+              setDraft(val);
+              if (val.trim().length > 0) {
+                onRename(val);
+              }
+            }}
+            onBlur={() => {
+              setIsFocused(false);
+              const trimmed = draft.trim();
+              if (trimmed.length > 0) {
+                onRename(trimmed);
+                setDraft(trimmed);
+              } else {
+                setDraft(team.name);
+              }
+            }}
+            onKeyDown={(e) => {
+              e.stopPropagation();
+              if (e.key === 'Enter') {
+                e.currentTarget.blur();
+              } else if (e.key === 'Escape') {
+                setDraft(team.name);
+                e.currentTarget.blur();
+              }
+            }}
+          />
+          <svg
+            className="team-edit-pencil"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M11.6 2.4a1.4 1.4 0 0 1 2 2L5.5 12.5 2.5 13.5l1-3 8.1-8.1Z"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </label>
+      ) : (
+        <span className="title-roster-name">{team.name}</span>
+      )}
+      {showScore && (
+        <span className={`title-roster-score ${isNegative ? 'is-negative' : ''}`}>
+          {formatDollars(team.score)}
+        </span>
+      )}
+    </div>
+  );
+}
+
 /**
- * Grand Prime-Time TV Marquee Title Stage for Holiday Jeopardy!
- * In Pure TV mode (?view=tv or while Host Console is connected), hides all setup clutter
- * and presents a clean studio marquee standby broadcast.
+ * 2026 Spatial Obsidian & Liquid Glass Editorial Title Stage.
+ * Features translucent hero marquee card, category preview chips,
+ * and direct inline-editable team names in Solo mode (spotless display-only in Pure TV).
  */
 export function TitleStage({ game, onOpenPackPicker }: TitleStageProps) {
   const { state, activeTeams, currentPack, isPureTv, hasActiveProgress } = game;
@@ -55,6 +177,8 @@ export function TitleStage({ game, onOpenPackPicker }: TitleStageProps) {
   const roundLabel =
     state.round === 'double-jeopardy' ? 'DOUBLE JEOPARDY!' : 'JEOPARDY!';
 
+  const previewCategories = currentPack.jeopardyRound.categories;
+
   return (
     <section
       className={`stage-screen stage-enter title-stage ${isPureTv ? 'is-pure-tv' : 'is-solo'}`}
@@ -84,8 +208,8 @@ export function TitleStage({ game, onOpenPackPicker }: TitleStageProps) {
             onClick={handleMusicToggle}
             title={isLoungePlaying ? 'Stop Holiday Lounge Music (M)' : 'Play Holiday Lounge Music'}
           >
-            <span aria-hidden="true">{isLoungePlaying ? '🔊' : '🎵'}</span>
-            <span>{isLoungePlaying ? 'STOP LOUNGE MUSIC' : 'PLAY LOUNGE MUSIC'}</span>
+            <span className="pill-dot" aria-hidden="true" />
+            <span>{isLoungePlaying ? 'Lounge Music On' : 'Play Lounge Music'}</span>
           </button>
 
           <div className="title-top-bar-right">
@@ -97,7 +221,7 @@ export function TitleStage({ game, onOpenPackPicker }: TitleStageProps) {
               title="Toggle Studio Snowfall"
             >
               <span aria-hidden="true">❄</span>
-              <span>{state.snowEnabled ? 'SNOW ON' : 'SNOW OFF'}</span>
+              <span>{state.snowEnabled ? 'Snow On' : 'Snow Off'}</span>
             </button>
             <button
               id="title-choose-pack-top-btn"
@@ -106,79 +230,88 @@ export function TitleStage({ game, onOpenPackPicker }: TitleStageProps) {
               onClick={onOpenPackPicker}
               title="Choose Holiday Trivia Pack"
             >
-              <span aria-hidden="true">★</span>
-              <span>CHOOSE PACK</span>
+              <span aria-hidden="true">✦</span>
+              <span>Choose Pack</span>
             </button>
           </div>
         </div>
       )}
 
-      {/* Center Grand Studio Marquee Emblem */}
+      {/* Center 2026 Spatial Glass Editorial Marquee */}
       <div className="title-hero">
         <div className="title-halo" aria-hidden="true" />
-        <div className="title-starburst" aria-hidden="true" />
-
-        <div className="title-kicker-ribbon">
-          <span className="title-kicker-gem" aria-hidden="true">
-            ✦
-          </span>
-          <span>FAMILY CHRISTMAS NIGHT EDITION</span>
-          <span className="title-kicker-gem" aria-hidden="true">
-            ✦
-          </span>
-        </div>
 
         <div className="title-logo-plaque">
+          <div className="title-iridescent-edge" aria-hidden="true" />
           <div className="title-plaque-sheen" aria-hidden="true" />
-          <div className="title-plaque-trim-top" aria-hidden="true" />
+
+          <div className="title-kicker-ribbon">
+            <span className="title-kicker-dot" aria-hidden="true" />
+            <span>FAMILY CHRISTMAS NIGHT • 2026</span>
+          </div>
+
           <h1 className="title-wordmark" aria-label="Holiday Jeopardy!">
             <span className="title-wordmark-holiday">HOLIDAY</span>
             <span className="title-wordmark-jeopardy">JEOPARDY!</span>
           </h1>
-          <div className="title-plaque-trim-bottom" aria-hidden="true" />
-        </div>
 
-        {/* Active Pack Broadcast Preview Pill */}
-        <div className="title-pack-preview" aria-label="Selected Trivia Pack">
-          <span
-            className="title-pack-badge"
-            style={{ ['--pack-accent' as string]: currentPack.themeAccent } as React.CSSProperties}
-          >
-            {currentPack.badge}
-          </span>
-          <div className="title-pack-copy">
-            <span className="title-pack-title">{currentPack.title}</span>
-            <span className="title-pack-subtitle">{currentPack.subtitle}</span>
+          {/* Active Pack Pill & Category Preview Chips */}
+          <div className="title-pack-block">
+            <div className="title-pack-preview" aria-label="Selected Trivia Pack">
+              <div className="title-pack-row-top">
+                <span
+                  className="title-pack-badge"
+                  style={{ ['--pack-accent' as string]: currentPack.themeAccent } as React.CSSProperties}
+                >
+                  {currentPack.badge}
+                </span>
+                <span className="title-pack-title">{currentPack.title}</span>
+                {state.noPenaltyMode && (
+                  <span className="title-family-mode-chip">Family No-Penalty</span>
+                )}
+              </div>
+              <span className="title-pack-subtitle">{currentPack.subtitle}</span>
+            </div>
+
+            <div className="title-category-chips" aria-label="Featured Round 1 Categories">
+              {previewCategories.map((cat, idx) => (
+                <span
+                  key={cat.id}
+                  className="title-cat-chip"
+                  style={
+                    {
+                      ['--col-accent' as string]: COLUMN_ACCENTS[idx % COLUMN_ACCENTS.length],
+                    } as React.CSSProperties
+                  }
+                >
+                  <span className="title-cat-chip-dot" aria-hidden="true" />
+                  <span>{cat.title}</span>
+                </span>
+              ))}
+            </div>
           </div>
-          {state.noPenaltyMode && (
-            <span className="title-family-mode-chip">FAMILY NO-PENALTY</span>
-          )}
         </div>
       </div>
 
-      {/* Team Roster Preview Pills (Dynamic 2, 3, or 4 Teams) */}
-      <div
-        className={`title-roster-bar count-${activeTeams.length}`}
-        aria-label="Competing Teams"
-      >
-        {activeTeams.map((team) => {
-          const isNegative = team.score < 0;
-          return (
-            <div
+      {/* Team Roster Preview / Inline-Editable Pills (Dynamic 2, 3, or 4 Teams) */}
+      <div className="title-roster-section">
+        <div
+          className={`title-roster-bar count-${activeTeams.length}`}
+          aria-label="Competing Teams"
+        >
+          {activeTeams.map((team) => (
+            <EditableTitleTeamPill
               key={team.id}
-              className="title-roster-pill"
-              style={{ ['--team-color' as string]: team.color } as React.CSSProperties}
-            >
-              <span className="title-roster-accent" aria-hidden="true" />
-              <span className="title-roster-name">{team.name}</span>
-              {hasActiveProgress && (
-                <span className={`title-roster-score ${isNegative ? 'is-negative' : ''}`}>
-                  {formatDollars(team.score)}
-                </span>
-              )}
-            </div>
-          );
-        })}
+              team={team}
+              editable={!isPureTv}
+              showScore={hasActiveProgress}
+              onRename={(nextName) => game.setTeamName(team.id, nextName)}
+            />
+          ))}
+        </div>
+        {!isPureTv && (
+          <div className="title-roster-hint">Click any team name to customize</div>
+        )}
       </div>
 
       {/* Bottom Broadcast Actions (Hidden in Pure TV Mode) */}
@@ -194,7 +327,7 @@ export function TitleStage({ game, onOpenPackPicker }: TitleStageProps) {
                     className="stage-gold-btn"
                     onClick={() => game.resumeShow()}
                   >
-                    RESUME SHOW • {roundLabel}
+                    Resume Show · {roundLabel}
                   </button>
                   <button
                     id="title-new-game-btn"
@@ -202,7 +335,7 @@ export function TitleStage({ game, onOpenPackPicker }: TitleStageProps) {
                     className="stage-sapphire-btn"
                     onClick={() => game.startShow()}
                   >
-                    NEW SHOW
+                    New Show
                   </button>
                 </>
               ) : (
@@ -212,13 +345,13 @@ export function TitleStage({ game, onOpenPackPicker }: TitleStageProps) {
                   className="stage-gold-btn"
                   onClick={() => game.startShow()}
                 >
-                  START SHOW
+                  Start Show
                 </button>
               )}
             </div>
 
             <div className="title-cast-dock" aria-label="Dual Screen Studio Controls">
-              <span className="title-cast-label">STUDIO CASTING:</span>
+              <span className="title-cast-label">Dual-Screen Casting</span>
               <button
                 id="title-open-host-btn"
                 type="button"
@@ -226,7 +359,7 @@ export function TitleStage({ game, onOpenPackPicker }: TitleStageProps) {
                 onClick={() => handleOpenWindow('host')}
                 title="Open Host Console in a new window and turn this tab into Pure TV Broadcast mode"
               >
-                OPEN HOST CONSOLE
+                Open Host Console
               </button>
               <button
                 id="title-open-tv-btn"
@@ -235,7 +368,7 @@ export function TitleStage({ game, onOpenPackPicker }: TitleStageProps) {
                 onClick={() => handleOpenWindow('tv')}
                 title="Open a clean TV Broadcast Window (?view=tv)"
               >
-                OPEN TV WINDOW
+                Open TV Window
               </button>
               <button
                 id="title-open-packs-btn"
@@ -244,14 +377,14 @@ export function TitleStage({ game, onOpenPackPicker }: TitleStageProps) {
                 onClick={onOpenPackPicker}
                 title="Browse Holiday Trivia Packs"
               >
-                CHOOSE PACK
+                Choose Pack
               </button>
             </div>
           </>
         ) : (
           <div className="title-tv-standby">
             <span className="standby-pulse-dot" aria-hidden="true" />
-            <span>LIVE FROM THE HOLIDAY STUDIO • STAND BY FOR SHOWTIME</span>
+            <span>Live from the Holiday Studio · Stand by for showtime</span>
           </div>
         )}
       </footer>

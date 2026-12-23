@@ -18,11 +18,11 @@ type BuilderTab = 'quick' | 'full';
 type FullEditorSection = 'jeopardy' | 'double-jeopardy' | 'final';
 
 const ACCENT_PRESETS = [
-  { label: 'Festive Gold', value: '#f59e0b' },
-  { label: 'Holly Crimson', value: '#dc2626' },
-  { label: 'Evergreen', value: '#10b981' },
-  { label: 'Winter Sapphire', value: '#3b82f6' },
-  { label: 'Plum Noel', value: '#a855f7' },
+  { label: 'Champagne Amber', value: '#f59e0b' },
+  { label: 'Studio Rose', value: '#f43f5e' },
+  { label: 'Emerald Mint', value: '#10b981' },
+  { label: 'Glacier Cyan', value: '#38bdf8' },
+  { label: 'Electric Violet', value: '#a855f7' },
 ];
 
 const JEOPARDY_VALUES = [200, 400, 600, 800, 1000];

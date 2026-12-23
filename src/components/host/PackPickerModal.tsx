@@ -130,8 +130,18 @@ export function PackPickerModal({
                   <div className="pack-cat-group">
                     <span className="pack-cat-label">ROUND 1 • JEOPARDY!</span>
                     <div className="pack-cat-pills">
-                      {pack.jeopardyRound.categories.map((cat) => (
-                        <span key={cat.id} className="pack-cat-pill">
+                      {pack.jeopardyRound.categories.map((cat, idx) => (
+                        <span
+                          key={cat.id}
+                          className="pack-cat-pill"
+                          style={
+                            {
+                              '--col-accent': ['#fb7185', '#a78bfa', '#38bdf8', '#fbbf24', '#34d399', '#818cf8'][
+                                idx % 6
+                              ],
+                            } as CSSProperties
+                          }
+                        >
                           {cat.title}
                         </span>
                       ))}
@@ -140,8 +150,18 @@ export function PackPickerModal({
                   <div className="pack-cat-group">
                     <span className="pack-cat-label">ROUND 2 • DOUBLE JEOPARDY!</span>
                     <div className="pack-cat-pills">
-                      {pack.doubleJeopardyRound.categories.map((cat) => (
-                        <span key={cat.id} className="pack-cat-pill">
+                      {pack.doubleJeopardyRound.categories.map((cat, idx) => (
+                        <span
+                          key={cat.id}
+                          className="pack-cat-pill"
+                          style={
+                            {
+                              '--col-accent': ['#fb7185', '#a78bfa', '#38bdf8', '#fbbf24', '#34d399', '#818cf8'][
+                                idx % 6
+                              ],
+                            } as CSSProperties
+                          }
+                        >
                           {cat.title}
                         </span>
                       ))}

@@ -8,7 +8,7 @@ export interface BroadcastToastProps {
 function getToastGlyph(kind: BroadcastBannerKind): string {
   switch (kind) {
     case 'round':
-      return '★';
+      return '✦';
     case 'daily-double':
       return '◆';
     case 'correct':
@@ -18,20 +18,20 @@ function getToastGlyph(kind: BroadcastBannerKind): string {
     case 'rebound':
       return '⚡';
     case 'times-up':
-      return '⏱';
+      return '◷';
     case 'board-cleared':
-      return '✦';
+      return '★';
     case 'final-jeopardy':
       return '♛';
     default:
-      return '★';
+      return '✦';
   }
 }
 
 /**
- * Dramatic non-blocking prime-time TV stinger banner.
- * Keyed by banner.id so each event replays its crisp GPU enter/hold/exit animation
- * without blocking the clue card or team podiums.
+ * Sleek bottom-right frosted spatial glass broadcast toast pill.
+ * Keyed by banner.id so each event replays its crisp GPU enter/hold/exit motion
+ * without ever covering tiles, category headers, or center clues.
  */
 export function BroadcastToast({ banner, isPureTv }: BroadcastToastProps) {
   if (!banner) return null;
@@ -51,7 +51,6 @@ export function BroadcastToast({ banner, isPureTv }: BroadcastToastProps) {
             : undefined
         }
       >
-        <div className="broadcast-toast-sheen" aria-hidden="true" />
         <span className="broadcast-toast-badge" aria-hidden="true">
           {getToastGlyph(banner.kind)}
         </span>

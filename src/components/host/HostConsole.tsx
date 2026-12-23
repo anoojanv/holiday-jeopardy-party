@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import {
   HOLIDAY_SPIRIT_FJ_FLOOR,
   clueKey,
@@ -25,13 +25,22 @@ export interface HostConsoleProps {
 }
 
 const TEAM_COLOR_SWATCHES = [
-  '#dc2626',
-  '#16a34a',
-  '#2563eb',
-  '#d97706',
-  '#9333ea',
-  '#0891b2',
-  '#e11d48',
+  '#f43f5e',
+  '#10b981',
+  '#38bdf8',
+  '#f59e0b',
+  '#a855f7',
+  '#06b6d4',
+  '#ec4899',
+];
+
+const CATEGORY_COL_ACCENTS = [
+  '#fb7185', // Rose
+  '#a78bfa', // Violet
+  '#38bdf8', // Cyan
+  '#fbbf24', // Amber
+  '#34d399', // Emerald
+  '#818cf8', // Indigo
 ];
 
 const SOUNDBOARD_PADS: Array<{
@@ -193,8 +202,13 @@ export function HostConsole({
   };
 
   const cycleTeamColor = (teamId: TeamId, currentColor: string) => {
-    const idx = TEAM_COLOR_SWATCHES.indexOf(currentColor);
-    const nextColor = TEAM_COLOR_SWATCHES[(idx + 1) % TEAM_COLOR_SWATCHES.length];
+    const idx = TEAM_COLOR_SWATCHES.findIndex(
+      (c) => c.toLowerCase() === currentColor.toLowerCase()
+    );
+    const nextColor =
+      idx === -1
+        ? TEAM_COLOR_SWATCHES[teamId % TEAM_COLOR_SWATCHES.length]
+        : TEAM_COLOR_SWATCHES[(idx + 1) % TEAM_COLOR_SWATCHES.length];
     game.setTeamColor(teamId, nextColor);
   };
 
@@ -617,8 +631,17 @@ export function HostConsole({
                   <h2 className="hc-launch-pack-title">{currentPack.title}</h2>
                   <p className="hc-launch-pack-desc">{currentPack.subtitle}</p>
                   <div className="hc-launch-cat-chips">
-                    {currentPack.jeopardyRound.categories.map((cat) => (
-                      <span key={cat.id} className="hc-launch-cat-chip">
+                    {currentPack.jeopardyRound.categories.map((cat, idx) => (
+                      <span
+                        key={cat.id}
+                        className="hc-launch-cat-chip"
+                        style={
+                          {
+                            '--col-accent':
+                              CATEGORY_COL_ACCENTS[idx % CATEGORY_COL_ACCENTS.length],
+                          } as CSSProperties
+                        }
+                      >
                         {cat.title}
                       </span>
                     ))}
@@ -645,7 +668,14 @@ export function HostConsole({
               {/* Team Setup Grid */}
               <div className="hc-launch-teams-section">
                 <div className="hc-launch-section-head">
-                  <span className="hc-panel-title">FAMILY TEAMS ({state.teamCount} ACTIVE)</span>
+                  <div className="hc-launch-section-title-group">
+                    <span className="hc-panel-title">
+                      ✏️ EDIT TEAM NAMES &amp; COLORS ({state.teamCount} ACTIVE)
+                    </span>
+                    <span className="hc-launch-teams-hint">
+                      Click any name to customize • Tap color dot to switch accent • Syncs live to TV
+                    </span>
+                  </div>
                   <div className="hc-segmented" role="radiogroup" aria-label="Number of Teams">
                     {([2, 3, 4] as TeamCount[]).map((count) => (
                       <button
@@ -664,24 +694,43 @@ export function HostConsole({
 
                 <div className={`hc-launch-teams-grid cols-${state.teamCount}`}>
                   {activeTeams.map((team) => (
-                    <div key={team.id} className="hc-launch-team-card">
+                    <div
+                      key={team.id}
+                      className="hc-launch-team-card"
+                      style={{ '--team-accent': team.color } as CSSProperties}
+                    >
                       <button
                         type="button"
                         className="hc-color-dot-btn"
                         style={{ backgroundColor: team.color }}
-                        onClick={() => cycleTeamColor(team.id, team.color)}
-                        title="Click to cycle team color"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          cycleTeamColor(team.id, team.color);
+                        }}
+                        title="Click to cycle team accent color"
                         aria-label={`Change Team ${team.id} color`}
                       />
-                      <input
-                        type="text"
-                        className="hc-team-name-input"
-                        value={team.name}
-                        onChange={(e) => game.setTeamName(team.id, e.target.value)}
-                        maxLength={22}
-                        placeholder={`TEAM ${team.id}`}
-                        aria-label={`Team ${team.id} Name`}
-                      />
+                      <div className="hc-launch-name-wrap">
+                        <input
+                          type="text"
+                          className="hc-team-name-input"
+                          value={team.name}
+                          onChange={(e) => game.setTeamName(team.id, e.target.value)}
+                          onClick={(e) => e.stopPropagation()}
+                          onKeyDown={(e) => {
+                            e.stopPropagation();
+                            if (e.key === 'Enter' || e.key === 'Escape') {
+                              e.currentTarget.blur();
+                            }
+                          }}
+                          maxLength={24}
+                          placeholder={`Enter Team ${team.id} name...`}
+                          aria-label={`Edit Team ${team.id} name`}
+                        />
+                        <span className="hc-edit-pencil" aria-hidden="true">
+                          ✏️
+                        </span>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -783,10 +832,16 @@ export function HostConsole({
                 }
               >
                 {/* Category Header Row */}
-                {currentBoard.categories.map((cat) => (
+                {currentBoard.categories.map((cat, catIdx) => (
                   <div
                     key={cat.id}
                     className="hc-grid-cat-cell"
+                    style={
+                      {
+                        '--col-accent':
+                          CATEGORY_COL_ACCENTS[catIdx % CATEGORY_COL_ACCENTS.length],
+                      } as CSSProperties
+                    }
                     title={cat.subtitle ? `${cat.title} — ${cat.subtitle}` : cat.title}
                   >
                     <span className="hc-grid-cat-title">{cat.title}</span>
@@ -803,6 +858,8 @@ export function HostConsole({
                     const key = clueKey(state.round, catIdx, clueIdx);
                     const isUsed = state.usedClueKeys.includes(key);
                     const isDD = Boolean(clue.isDailyDouble);
+                    const colAccent =
+                      CATEGORY_COL_ACCENTS[catIdx % CATEGORY_COL_ACCENTS.length];
 
                     return (
                       <div
@@ -810,6 +867,7 @@ export function HostConsole({
                         className={`hc-grid-tile-wrap ${isUsed ? 'is-used' : ''} ${
                           isDD && !isUsed ? 'is-dd' : ''
                         }`}
+                        style={{ '--col-accent': colAccent } as CSSProperties}
                       >
                         <button
                           id={`hc-tile-${catIdx}-${clueIdx}`}
@@ -837,7 +895,7 @@ export function HostConsole({
                             <span className="hc-tile-value">${clue.value}</span>
                             {isDD && !isUsed && (
                               <span className="hc-tile-dd-badge" title="Daily Double (Host-only)">
-                                💎 DD
+                                DD
                               </span>
                             )}
                             {isUsed && <span className="hc-tile-check">✓</span>}
@@ -868,7 +926,18 @@ export function HostConsole({
 
           {/* SCREEN 2B: BOARD — LIVE CLUE DIRECTOR DECK */}
           {state.screen === 'board' && activeClue && (
-            <section className="hc-clue-deck" aria-label="Live Clue Director Deck">
+            <section
+              className="hc-clue-deck"
+              aria-label="Live Clue Director Deck"
+              style={
+                {
+                  '--col-accent':
+                    CATEGORY_COL_ACCENTS[
+                      activeClue.categoryIndex % CATEGORY_COL_ACCENTS.length
+                    ],
+                } as CSSProperties
+              }
+            >
               {/* Top Clue Header */}
               <div className="hc-clue-deck-head">
                 <div className="hc-clue-head-badges">
@@ -1719,7 +1788,12 @@ export function HostConsole({
           {/* PANEL A: TEAM SCOREBOARD & BOARD CONTROL */}
           <section className="hc-panel hc-teams-panel">
             <div className="hc-panel-head">
-              <span className="hc-panel-title">TEAMS &amp; BOARD CONTROL</span>
+              <div className="hc-panel-title-group">
+                <span className="hc-panel-title">TEAMS &amp; BOARD CONTROL</span>
+                <span className="hc-panel-edit-hint" title="Click any team name to edit live">
+                  ✏️ Editable
+                </span>
+              </div>
               <div
                 className="hc-segmented hc-segmented-xs"
                 role="radiogroup"
@@ -1749,7 +1823,12 @@ export function HostConsole({
                   <div
                     key={team.id}
                     className={`hc-sidebar-team-card ${hasControl ? 'is-controlling' : ''}`}
-                    style={{ borderLeftColor: team.color }}
+                    style={
+                      {
+                        borderLeftColor: team.color,
+                        '--team-accent': team.color,
+                      } as CSSProperties
+                    }
                   >
                     <div className="hc-sb-team-top">
                       <button
@@ -1766,15 +1845,41 @@ export function HostConsole({
                         ★
                       </button>
 
-                      <input
-                        id={`hc-team-${team.id}-name`}
-                        type="text"
-                        className="hc-sb-name-input"
-                        value={team.name}
-                        onChange={(e) => game.setTeamName(team.id, e.target.value)}
-                        maxLength={22}
-                        aria-label={`Team ${team.id} Name`}
+                      <button
+                        type="button"
+                        className="hc-sb-color-dot"
+                        style={{ backgroundColor: team.color }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          cycleTeamColor(team.id, team.color);
+                        }}
+                        title="Click to cycle team accent color"
+                        aria-label={`Change Team ${team.id} color`}
                       />
+
+                      <div className="hc-sidebar-name-wrap">
+                        <input
+                          id={`hc-team-${team.id}-name`}
+                          type="text"
+                          className="hc-sidebar-name-input"
+                          value={team.name}
+                          onChange={(e) => game.setTeamName(team.id, e.target.value)}
+                          onClick={(e) => e.stopPropagation()}
+                          onKeyDown={(e) => {
+                            e.stopPropagation();
+                            if (e.key === 'Enter' || e.key === 'Escape') {
+                              e.currentTarget.blur();
+                            }
+                          }}
+                          maxLength={24}
+                          placeholder={`Team ${team.id}`}
+                          aria-label={`Edit Team ${team.id} name`}
+                          title="Click to edit team name live"
+                        />
+                        <span className="hc-sb-pencil" aria-hidden="true">
+                          ✏️
+                        </span>
+                      </div>
 
                       <span className="hc-sb-team-key" title={`Hotkey ${team.id} = Correct`}>
                         #{team.id}

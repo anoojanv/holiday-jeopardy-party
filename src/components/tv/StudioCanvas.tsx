@@ -5,7 +5,7 @@ export interface StudioCanvasProps {
   variant?: 'title' | 'board' | 'final' | 'finale' | 'intermission';
 }
 
-interface Flake {
+interface DustMote {
   x: number;
   y: number;
   radius: number;
@@ -14,11 +14,11 @@ interface Flake {
   driftFreq: number;
   phase: number;
   opacity: number;
-  isGold: boolean;
+  tone: 'snow' | 'champagne' | 'cyan';
   depth: number;
 }
 
-interface BokehOrb {
+interface SoftBokeh {
   x: number;
   y: number;
   radius: number;
@@ -28,19 +28,19 @@ interface BokehOrb {
   color: [number, number, number];
 }
 
-const BOKEH_PALETTE: Array<[number, number, number]> = [
-  [255, 224, 130], // warm holiday gold
-  [255, 240, 185], // champagne
-  [125, 200, 255], // studio sapphire
-  [255, 198, 92],  // amber tungsten
-  [248, 113, 133], // subtle festive ruby
-  [52, 211, 153],  // subtle evergreen glint
+const MODERN_BOKEH_PALETTE: Array<[number, number, number]> = [
+  [167, 139, 250], // electric violet
+  [56, 189, 248],  // ice cyan
+  [251, 191, 36],  // warm champagne
+  [251, 113, 133], // soft rose
+  [52, 211, 153],  // emerald mint
+  [129, 140, 248], // indigo
 ];
 
 /**
  * High-DPI 60fps Canvas studio atmosphere engine.
- * Renders depth-of-field holiday fairy-light bokeh and smooth multi-layer
- * parallax snowfall + golden stardust motes, pausing automatically when hidden.
+ * Renders ultra-refined floating micro-light dust, soft perimeter optical bokeh,
+ * and delicate depth-of-field snow — subtle, modern, and never distracting.
  */
 export function StudioCanvas({ snowEnabled, variant = 'board' }: StudioCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -71,45 +71,46 @@ export function StudioCanvas({ snowEnabled, variant = 'board' }: StudioCanvasPro
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
     ro?.observe(canvas);
 
-    const isIntense = variant === 'title' || variant === 'finale' || variant === 'intermission';
-    const flakeCount = isIntense ? 68 : 42;
-    const bokehCount = isIntense ? 24 : 14;
+    const isAtmospheric = variant === 'title' || variant === 'finale' || variant === 'intermission';
+    const moteCount = isAtmospheric ? 48 : 28;
+    const bokehCount = isAtmospheric ? 14 : 8;
 
-    const flakes: Flake[] = Array.from({ length: flakeCount }, (_, i) => {
+    const motes: DustMote[] = Array.from({ length: moteCount }, (_, i) => {
       const seed = (i * 9301 + 49297) % 233280;
       const r1 = seed / 233280;
       const r2 = ((seed * 7 + 131) % 233280) / 233280;
       const r3 = ((seed * 13 + 773) % 233280) / 233280;
-      const depth = i % 3 === 0 ? 1.0 : i % 3 === 1 ? 0.65 : 0.38;
-      const isGold = i % 5 === 0;
+      const depth = i % 3 === 0 ? 1.0 : i % 3 === 1 ? 0.62 : 0.36;
+      const tone: DustMote['tone'] =
+        i % 7 === 0 ? 'champagne' : i % 9 === 0 ? 'cyan' : 'snow';
       return {
         x: r1,
         y: r2,
-        radius: (isGold ? 1.3 : 1.1) + depth * (isIntense ? 2.4 : 1.8),
-        speedY: (0.018 + r3 * 0.032) * (0.55 + depth * 0.65),
-        driftAmp: (0.008 + r2 * 0.018) * depth,
-        driftFreq: 0.4 + r1 * 0.7,
+        radius: 0.75 + depth * (isAtmospheric ? 1.8 : 1.35),
+        speedY: (0.011 + r3 * 0.022) * (0.5 + depth * 0.6),
+        driftAmp: (0.006 + r2 * 0.014) * depth,
+        driftFreq: 0.32 + r1 * 0.55,
         phase: r3 * Math.PI * 2,
-        opacity: (isGold ? 0.42 : 0.34) + depth * (isIntense ? 0.42 : 0.28),
-        isGold,
+        opacity: (tone === 'snow' ? 0.22 : 0.28) + depth * (isAtmospheric ? 0.3 : 0.18),
+        tone,
         depth,
       };
     });
 
-    const orbs: BokehOrb[] = Array.from({ length: bokehCount }, (_, i) => {
+    const orbs: SoftBokeh[] = Array.from({ length: bokehCount }, (_, i) => {
       const side = i % 2 === 0;
       const edgeBand = ((i * 37) % 100) / 100;
-      // Keep bokeh primarily framing the outer studio edges so center stays crystal-clear
-      const x = side ? 0.02 + edgeBand * 0.22 : 0.76 + edgeBand * 0.22;
-      const y = 0.06 + (((i * 61 + 17) % 100) / 100) * 0.86;
-      const color = BOKEH_PALETTE[i % BOKEH_PALETTE.length];
+      // Keep soft optical bokeh along the far outer studio framing so center stays pristine
+      const x = side ? 0.02 + edgeBand * 0.18 : 0.8 + edgeBand * 0.18;
+      const y = 0.08 + (((i * 61 + 17) % 100) / 100) * 0.82;
+      const color = MODERN_BOKEH_PALETTE[i % MODERN_BOKEH_PALETTE.length];
       return {
         x,
         y,
-        radius: 10 + (i % 5) * 8,
-        phase: (i * 1.17) % (Math.PI * 2),
-        speed: 0.55 + (i % 4) * 0.22,
-        baseAlpha: isIntense ? 0.22 : 0.12,
+        radius: 24 + (i % 4) * 16,
+        phase: (i * 1.29) % (Math.PI * 2),
+        speed: 0.35 + (i % 4) * 0.14,
+        baseAlpha: isAtmospheric ? 0.12 : 0.065,
         color,
       };
     });
@@ -121,22 +122,23 @@ export function StudioCanvas({ snowEnabled, variant = 'board' }: StudioCanvasPro
       if (!document.hidden) {
         ctx.clearRect(0, 0, width, height);
         const t = now * 0.001;
+        const scale = width / 1280;
 
-        // 1. Soft breathing perimeter bokeh fairy lights
+        // 1. Ultra-soft ambient optical bokeh at stage perimeter
         ctx.save();
-        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalCompositeOperation = 'screen';
         for (let i = 0; i < orbs.length; i += 1) {
           const orb = orbs[i];
-          const pulse = 0.55 + 0.45 * Math.sin(t * orb.speed + orb.phase);
-          const ox = orb.x * width + Math.sin(t * 0.3 + orb.phase) * 6;
-          const oy = orb.y * height + Math.cos(t * 0.25 + orb.phase) * 5;
-          const rad = orb.radius * (width / 1280) * (0.9 + pulse * 0.2);
+          const pulse = 0.62 + 0.38 * Math.sin(t * orb.speed + orb.phase);
+          const ox = orb.x * width + Math.sin(t * 0.22 + orb.phase) * 8 * scale;
+          const oy = orb.y * height + Math.cos(t * 0.18 + orb.phase) * 6 * scale;
+          const rad = orb.radius * scale * (0.94 + pulse * 0.12);
           const alpha = orb.baseAlpha * pulse;
           const [r, g, b] = orb.color;
 
           const grad = ctx.createRadialGradient(ox, oy, 0, ox, oy, rad);
           grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`);
-          grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, ${(alpha * 0.42).toFixed(3)})`);
+          grad.addColorStop(0.5, `rgba(${r}, ${g}, ${b}, ${(alpha * 0.32).toFixed(3)})`);
           grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
           ctx.fillStyle = grad;
           ctx.beginPath();
@@ -145,35 +147,38 @@ export function StudioCanvas({ snowEnabled, variant = 'board' }: StudioCanvasPro
         }
         ctx.restore();
 
-        // 2. Crisp multi-depth parallax snow & gold studio stardust
+        // 2. Delicate depth-of-field snow & luminous micro-light dust
         if (snowEnabled) {
-          const scale = width / 1280;
-          for (let i = 0; i < flakes.length; i += 1) {
-            const f = flakes[i];
-            f.y += f.speedY * dt;
-            if (f.y > 1.04) {
-              f.y = -0.04;
-              f.x = (f.x + 0.371) % 1;
+          for (let i = 0; i < motes.length; i += 1) {
+            const m = motes[i];
+            m.y += m.speedY * dt;
+            if (m.y > 1.04) {
+              m.y = -0.04;
+              m.x = (m.x + 0.371) % 1;
             }
-            const sx = (f.x + Math.sin(t * f.driftFreq + f.phase) * f.driftAmp) * width;
-            const sy = f.y * height;
-            const rad = f.radius * scale;
-            const twinkle = f.isGold ? 0.65 + 0.35 * Math.sin(t * 2.8 + f.phase) : 1;
-            const alpha = f.opacity * twinkle;
+            const sx = (m.x + Math.sin(t * m.driftFreq + m.phase) * m.driftAmp) * width;
+            const sy = m.y * height;
+            const rad = m.radius * scale;
+            const twinkle = m.tone !== 'snow' ? 0.65 + 0.35 * Math.sin(t * 2.1 + m.phase) : 1;
+            const alpha = m.opacity * twinkle;
 
-            const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, rad * 1.9);
-            if (f.isGold) {
-              grad.addColorStop(0, `rgba(255, 245, 190, ${alpha.toFixed(3)})`);
-              grad.addColorStop(0.5, `rgba(250, 204, 21, ${(alpha * 0.45).toFixed(3)})`);
-              grad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+            const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, rad * 2.1);
+            if (m.tone === 'champagne') {
+              grad.addColorStop(0, `rgba(254, 243, 199, ${alpha.toFixed(3)})`);
+              grad.addColorStop(0.5, `rgba(251, 191, 36, ${(alpha * 0.34).toFixed(3)})`);
+              grad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            } else if (m.tone === 'cyan') {
+              grad.addColorStop(0, `rgba(224, 242, 254, ${alpha.toFixed(3)})`);
+              grad.addColorStop(0.5, `rgba(56, 189, 248, ${(alpha * 0.32).toFixed(3)})`);
+              grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
             } else {
               grad.addColorStop(0, `rgba(255, 255, 255, ${alpha.toFixed(3)})`);
-              grad.addColorStop(0.55, `rgba(219, 234, 254, ${(alpha * 0.38).toFixed(3)})`);
-              grad.addColorStop(1, 'rgba(219, 234, 254, 0)');
+              grad.addColorStop(0.55, `rgba(226, 232, 240, ${(alpha * 0.28).toFixed(3)})`);
+              grad.addColorStop(1, 'rgba(226, 232, 240, 0)');
             }
             ctx.fillStyle = grad;
             ctx.beginPath();
-            ctx.arc(sx, sy, rad * 1.9, 0, Math.PI * 2);
+            ctx.arc(sx, sy, rad * 2.1, 0, Math.PI * 2);
             ctx.fill();
           }
         }

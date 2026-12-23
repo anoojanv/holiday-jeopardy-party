@@ -4,6 +4,15 @@ export interface ClueOverlayProps {
   game: GameController;
 }
 
+const COLUMN_ACCENTS = [
+  '#fb7185', // Rose
+  '#a78bfa', // Electric Violet
+  '#38bdf8', // Ice Cyan
+  '#fbbf24', // Warm Champagne
+  '#34d399', // Emerald Mint
+  '#818cf8', // Indigo
+] as const;
+
 function formatDollars(amount: number): string {
   const abs = Math.abs(Math.round(amount)).toLocaleString('en-US');
   return amount < 0 ? `-$${abs}` : `$${abs}`;
@@ -23,12 +32,12 @@ function getMaxDailyDoubleWager(teamScore: number, round: RoundType): number {
 }
 
 /**
- * Full-screen dramatic broadcast Clue Overlay.
+ * 2026 Spatial Frosted Glass Clue Overlay.
  * Handles:
- *  1) Daily Double explosive studio splash ('splash')
- *  2) Daily Double wagering lectern staging ('wager')
- *  3) Active full-screen Clue Card with countdown bar, team rebound chips,
- *     and animated golden Answer + Fun Fact reveal ribbon ('clue' or standard clue).
+ *  1) Daily Double iridescent liquid-glass kinetic splash ('splash')
+ *  2) Daily Double frosted glass wagering sheet ('wager')
+ *  3) Active Spatial Glass Clue Sheet with mixed-case Plus Jakarta Sans typography,
+ *     fluid gradient countdown bar, rebound indicator, and emerald glass response card.
  */
 export function ClueOverlay({ game }: ClueOverlayProps) {
   const { state, activeTeams, isPureTv } = game;
@@ -37,6 +46,7 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
   if (!active) return null;
 
   const isDailyDouble = active.isDailyDouble;
+  const colAccent = COLUMN_ACCENTS[active.categoryIndex % COLUMN_ACCENTS.length];
   const ddTeam =
     activeTeams.find((t) => t.id === (active.ddTeamId ?? state.controlTeamId)) ?? activeTeams[0];
 
@@ -47,7 +57,7 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
   };
 
   /* --------------------------------------------------------------------------
-     1) DAILY DOUBLE EXPLOSIVE SPLASH
+     1) DAILY DOUBLE LIQUID GLASS KINETIC SPLASH
      -------------------------------------------------------------------------- */
   if (isDailyDouble && active.ddPhase === 'splash') {
     const ddPlateUrl =
@@ -70,15 +80,20 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
         <div className="dd-radial-burst" aria-hidden="true" />
         <div className="dd-laser-ring ring-1" aria-hidden="true" />
         <div className="dd-laser-ring ring-2" aria-hidden="true" />
-        <div className="dd-laser-ring ring-3" aria-hidden="true" />
 
         <div className="dd-splash-content">
-          <div className="dd-splash-kicker">AUDIO DAILY DOUBLE • SPECIAL CLUE</div>
+          <div className="dd-splash-kicker">AUDIO DAILY DOUBLE · SPECIAL CLUE</div>
           <h2 className="dd-splash-title">
             <span className="dd-word-daily">DAILY</span>
-            <span className="dd-word-double">DOUBLE!</span>
+            <span className="dd-word-double">DOUBLE</span>
           </h2>
-          <div className="dd-splash-category">{active.categoryTitle}</div>
+          <div
+            className="dd-splash-category"
+            style={{ ['--col-accent' as string]: colAccent } as React.CSSProperties}
+          >
+            <span className="clue-cat-dot" aria-hidden="true" />
+            <span>{active.categoryTitle}</span>
+          </div>
 
           {ddTeam && (
             <div
@@ -86,7 +101,7 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
               style={{ ['--team-color' as string]: ddTeam.color } as React.CSSProperties}
             >
               <span className="dd-team-dot" aria-hidden="true" />
-              <span>{ddTeam.name} CONTROLS THE BOARD</span>
+              <span>{ddTeam.name} controls the board</span>
             </div>
           )}
 
@@ -100,7 +115,7 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
                 game.advanceDailyDoubleToWager();
               }}
             >
-              SET WAGER →
+              Set Wager →
             </button>
           )}
         </div>
@@ -109,12 +124,16 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
   }
 
   /* --------------------------------------------------------------------------
-     2) DAILY DOUBLE WAGER STAGING
+     2) DAILY DOUBLE SPATIAL GLASS WAGER SHEET
      -------------------------------------------------------------------------- */
   if (isDailyDouble && active.ddPhase === 'wager') {
     const maxWager = ddTeam ? getMaxDailyDoubleWager(ddTeam.score, state.round) : 1000;
     const halfWager = Math.max(100, Math.round(maxWager / 2 / 100) * 100);
     const hasCustomWager = active.ddWager > 0;
+    const ddPlateUrl =
+      typeof document !== 'undefined' && document.baseURI
+        ? new URL('./assets/images/daily-double.jpg', document.baseURI).href
+        : './assets/images/daily-double.jpg';
 
     return (
       <div
@@ -124,10 +143,19 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
         aria-label="Daily Double Wager"
         onClick={handleOverlayClick}
       >
+        <div
+          className="dd-wager-plate"
+          style={{ backgroundImage: `url("${ddPlateUrl}")` }}
+          aria-hidden="true"
+        />
         <div className="dd-wager-spotlight" aria-hidden="true" />
 
-        <div className="dd-wager-card">
-          <div className="dd-wager-top-badge">◆ DAILY DOUBLE WAGER ◆</div>
+        <div
+          className="dd-wager-card"
+          style={{ ['--col-accent' as string]: colAccent } as React.CSSProperties}
+        >
+          <div className="title-iridescent-edge" aria-hidden="true" />
+          <div className="dd-wager-top-badge">◆ DAILY DOUBLE WAGER</div>
           <div className="dd-wager-category">{active.categoryTitle}</div>
 
           {ddTeam && (
@@ -138,12 +166,12 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
               <div className="dd-lectern-bar" aria-hidden="true" />
               <div className="dd-lectern-team">{ddTeam.name}</div>
               <div className="dd-lectern-bank">
-                <span>CURRENT SCORE:</span>
+                <span>Current Score</span>
                 <strong className={ddTeam.score < 0 ? 'is-negative' : ''}>
                   {formatDollars(ddTeam.score)}
                 </strong>
-                <span className="dd-bank-sep">•</span>
-                <span>MAX WAGER:</span>
+                <span className="dd-bank-sep">·</span>
+                <span>Max Wager</span>
                 <strong className="is-gold">{formatDollars(maxWager)}</strong>
               </div>
 
@@ -154,7 +182,7 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
                     <span className="dd-readout-amount">{formatDollars(active.ddWager)}</span>
                   </>
                 ) : (
-                  <span className="dd-locking-pulse">LOCKING IN WAGER...</span>
+                  <span className="dd-locking-pulse">Locking in wager…</span>
                 )}
               </div>
             </div>
@@ -175,14 +203,14 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
                 className="solo-mini-btn"
                 onClick={() => game.setDailyDoubleWager(halfWager)}
               >
-                HALF ({formatDollars(halfWager)})
+                Half ({formatDollars(halfWager)})
               </button>
               <button
                 type="button"
                 className="solo-mini-btn is-gold"
                 onClick={() => game.setDailyDoubleWager(maxWager)}
               >
-                TRUE DD ({formatDollars(maxWager)})
+                True DD ({formatDollars(maxWager)})
               </button>
               <button
                 id="dd-lock-reveal-btn"
@@ -194,7 +222,7 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
                   )
                 }
               >
-                LOCK WAGER &amp; REVEAL CLUE →
+                Lock Wager &amp; Reveal Clue →
               </button>
             </div>
           )}
@@ -204,15 +232,17 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
   }
 
   /* --------------------------------------------------------------------------
-     3) ACTIVE FULL-SCREEN BROADCAST CLUE CARD
+     3) ACTIVE SPATIAL FROSTED GLASS CLUE SHEET
      -------------------------------------------------------------------------- */
   const effectiveValue = isDailyDouble ? active.ddWager : active.clue.value;
   const timerPct =
     active.timerDuration > 0
       ? Math.max(0, Math.min(100, (active.timerSecondsLeft / active.timerDuration) * 100))
       : 0;
-  const isTimerWarning = active.timerActive && active.timerSecondsLeft <= 4 && active.timerSecondsLeft > 2;
-  const isTimerCritical = active.timerActive && active.timerSecondsLeft <= 2 && active.timerSecondsLeft > 0;
+  const isTimerWarning =
+    active.timerActive && active.timerSecondsLeft <= 4 && active.timerSecondsLeft > 2;
+  const isTimerCritical =
+    active.timerActive && active.timerSecondsLeft <= 2 && active.timerSecondsLeft > 0;
   const isTimerExpired =
     !active.timerActive &&
     active.timerSecondsLeft === 0 &&
@@ -233,13 +263,20 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
       aria-label={`${active.categoryTitle} for ${formatDollars(effectiveValue)}`}
       onClick={handleOverlayClick}
     >
-      <div className="clue-stage-frame">
-        <div className="clue-frame-sheen" aria-hidden="true" />
+      <div
+        className="clue-stage-frame"
+        style={{ ['--col-accent' as string]: colAccent } as React.CSSProperties}
+      >
+        <div className="clue-top-accent-line" aria-hidden="true" />
+        <div className="clue-ambient-glow" aria-hidden="true" />
 
-        {/* TOP CLUE RIBBON */}
+        {/* TOP CLUE HEADER PILLS */}
         <header className="clue-top-ribbon">
           <div className="clue-ribbon-category">
-            <span className="clue-category-label">{active.categoryTitle}</span>
+            <span className="clue-category-pill">
+              <span className="clue-cat-dot" aria-hidden="true" />
+              <span className="clue-category-label">{active.categoryTitle}</span>
+            </span>
             {active.clue.categoryNote && (
               <span className="clue-category-note">{active.clue.categoryNote}</span>
             )}
@@ -247,22 +284,22 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
 
           <div className={`clue-value-badge ${isDailyDouble ? 'is-dd' : ''}`}>
             {isDailyDouble
-              ? `DAILY DOUBLE • WAGER ${formatDollars(active.ddWager)}`
+              ? `DAILY DOUBLE · ${formatDollars(active.ddWager)}`
               : formatDollars(active.clue.value)}
           </div>
         </header>
 
-        {/* CENTER FULL-SCREEN BROADCAST CLUE BODY */}
+        {/* CENTER MIXED-CASE PLUS JAKARTA SANS CLUE BODY */}
         <div className="clue-body-stage">
           <p className={`clue-broadcast-text ${getClueFontSizeClass(active.clue.clue)}`}>
             {active.clue.clue}
           </p>
 
-          {/* ANIMATED GOLDEN ANSWER REVEAL RIBBON */}
+          {/* SLEEK EMERALD-TINTED GLASS OFFICIAL RESPONSE & FUN FACT CARD */}
           {active.answerRevealed && (
             <div className="clue-answer-reveal" role="status" aria-live="polite">
               <div className="clue-answer-banner">
-                <span className="clue-answer-kicker">OFFICIAL RESPONSE</span>
+                <span className="clue-answer-kicker">Official Response</span>
                 <span className="clue-answer-text">{active.clue.answer}</span>
               </div>
               {active.clue.funFact && (
@@ -281,7 +318,8 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
         <div className="clue-teams-strip">
           {isReboundOpen && (
             <div className="clue-rebound-pill" role="status">
-              ⚡ REBOUND OPEN!
+              <span className="rebound-pulse-dot" aria-hidden="true" />
+              <span>REBOUND OPEN</span>
             </div>
           )}
 
@@ -307,7 +345,7 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
                   ? `✓ +${formatDollars(active.ddWager)}`
                   : active.attemptedTeamIds.includes(ddTeam.id)
                     ? `✕ -${formatDollars(active.ddWager)}`
-                    : `PLAYING FOR ${formatDollars(active.ddWager)}`}
+                    : `Playing for ${formatDollars(active.ddWager)}`}
               </span>
             </div>
           ) : (
@@ -387,7 +425,7 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
                   active.timerActive ? game.stopClueTimer() : game.startClueTimer()
                 }
               >
-                {active.timerActive ? 'PAUSE TIMER (T)' : 'TIMER (T)'}
+                {active.timerActive ? 'Pause Timer (T)' : 'Timer (T)'}
               </button>
               {!active.answerRevealed && (
                 <button
@@ -395,7 +433,7 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
                   className="solo-mini-btn is-gold"
                   onClick={() => game.revealClueAnswer()}
                 >
-                  REVEAL ANSWER (SPACE)
+                  Reveal Answer (Space)
                 </button>
               )}
               <button
@@ -403,13 +441,13 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
                 className="solo-mini-btn"
                 onClick={() => game.closeClue(true)}
               >
-                BACK TO BOARD (ESC)
+                Back to Board (Esc)
               </button>
             </div>
           </div>
         )}
 
-        {/* BOTTOM GLOWING COUNTDOWN TIMER STRIP */}
+        {/* FLUID GRADIENT COUNTDOWN PROGRESS STRIP */}
         <div
           className={[
             'clue-timer-dock',
@@ -433,7 +471,7 @@ export function ClueOverlay({ game }: ClueOverlayProps) {
               0:{String(Math.ceil(active.timerSecondsLeft)).padStart(2, '0')}
             </span>
           )}
-          {isTimerExpired && <span className="clue-timer-expired-tag">TIME&apos;S UP!</span>}
+          {isTimerExpired && <span className="clue-timer-expired-tag">TIME&apos;S UP</span>}
         </div>
       </div>
     </div>

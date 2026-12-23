@@ -64,19 +64,18 @@ function FinalWagerPodium({ team, isLocked, noPenaltyMode }: FinalWagerPodiumPro
       style={{ ['--team-color' as string]: team.color } as React.CSSProperties}
     >
       <div className="fj-podium-led" aria-hidden="true" />
-      <div className="podium-sheen" aria-hidden="true" />
       <div className="fj-wager-team-name">{team.name}</div>
       <div className={`fj-wager-score ${isNegative ? 'is-negative' : ''}`}>
         {formatDollars(animatedScore)}
       </div>
       {getsSpiritStake && (
-        <div className="fj-spirit-stake-note">$500 HOLIDAY SPIRIT STAKE</div>
+        <div className="fj-spirit-stake-note">$500 Holiday Spirit Stake</div>
       )}
       <div
         className={`fj-wager-status-pill ${isLocked ? 'is-locked' : 'is-wagering'}`}
         role="status"
       >
-        {isLocked ? 'WAGER LOCKED ✓' : 'WAGERING...'}
+        {isLocked ? 'Wager Locked ✓' : 'Wagering…'}
       </div>
     </div>
   );
@@ -118,22 +117,21 @@ function FinalRevealLectern({
     >
       {isSpotlighted && <div className="fj-spotlight-halo" aria-hidden="true" />}
       <div className="fj-podium-led" aria-hidden="true" />
-      <div className="podium-sheen" aria-hidden="true" />
 
       <div className="fj-reveal-team-name">{team.name}</div>
 
-      {/* Classic Jeopardy Handwritten-Style Blue Monitor Response Card */}
+      {/* Frosted Spatial Glass Response Card */}
       <div className="fj-response-screen">
         {isRevealed ? (
           <p className="fj-handwritten-answer">
-            {responseText.trim() ? responseText : '— NO RESPONSE —'}
+            {responseText.trim() ? responseText : '— No response —'}
           </p>
         ) : (
           <div className="fj-sealed-placeholder">
             <span className="fj-sealed-star" aria-hidden="true">
               ✦
             </span>
-            <span>{isSpotlighted ? 'UP NEXT...' : 'SEALED RESPONSE'}</span>
+            <span>{isSpotlighted ? 'Up next…' : 'Sealed Response'}</span>
           </div>
         )}
       </div>
@@ -149,9 +147,9 @@ function FinalRevealLectern({
             ✕ -{formatDollars(safeWager)}
           </div>
         ) : isRevealed ? (
-          <div className="fj-verdict-badge is-pending">WAGER: {formatDollars(safeWager)}</div>
+          <div className="fj-verdict-badge is-pending">Wager: {formatDollars(safeWager)}</div>
         ) : (
-          <div className="fj-verdict-badge is-hidden">WAGER SEALED</div>
+          <div className="fj-verdict-badge is-hidden">Wager Sealed</div>
         )}
       </div>
 
@@ -169,12 +167,12 @@ function FinalRevealLectern({
 }
 
 /**
- * Broadcast-grade 4-stage Final Jeopardy! Spectacle:
- *   1. 'category' — Giant glowing Final Jeopardy Category Reveal + standings
- *   2. 'wagers'   — Team Podiums showing WAGERING... vs WAGER LOCKED ✓ (never leaks amounts!)
- *   3. 'clue'     — Full-screen Final Clue + 30-second segmented Think! Countdown bar
- *   4. 'reveal' / 'complete' — Sequential team spotlighting, handwritten answer card,
- *      dramatic ✓ +$WAGER / ✕ -$WAGER flip, and animated rolling score update!
+ * 2026 Spatial Obsidian & Liquid Glass 4-Stage Final Jeopardy Spectacle:
+ *   1. 'category' — Sculptural frosted glass Category Reveal + standings
+ *   2. 'wagers'   — Team Podiums showing Wagering… vs Wager Locked ✓ (never leaks amounts!)
+ *   3. 'clue'     — Mixed-case Plus Jakarta Sans Final Clue + 30s segmented Think! meter
+ *   4. 'reveal' / 'complete' — Sequential team spotlighting, glass answer card,
+ *      luminous ✓ +$WAGER / ✕ -$WAGER badge, and animated Space Grotesk score update!
  */
 export function FinalJeopardyStage({ game }: FinalJeopardyStageProps) {
   const { state, currentPack, activeTeams, isPureTv } = game;
@@ -189,14 +187,14 @@ export function FinalJeopardyStage({ game }: FinalJeopardyStageProps) {
 
   const phaseLabel =
     fj.phase === 'category'
-      ? 'CATEGORY REVEAL'
+      ? 'Category Reveal'
       : fj.phase === 'wagers'
-        ? 'LOCK IN YOUR WAGERS'
+        ? 'Lock In Wagers'
         : fj.phase === 'clue'
-          ? '30 SECONDS — THINK!'
+          ? '30s Think!'
           : fj.phase === 'reveal'
-            ? 'THE BIG REVEAL'
-            : 'FINAL RESULTS LOCKED';
+            ? 'The Reveal'
+            : 'Final Results';
 
   const duration = fj.timerDuration > 0 ? fj.timerDuration : 30;
   const litCount = Math.ceil((Math.max(0, fj.timerSecondsLeft) / duration) * THINK_SEGMENTS.length);
@@ -227,21 +225,21 @@ export function FinalJeopardyStage({ game }: FinalJeopardyStageProps) {
         </div>
       )}
 
-      {/* TOP FINAL JEOPARDY MARQUEE HEADER */}
+      {/* TOP FINAL JEOPARDY FLOATING HUD */}
       <header className="fj-top-header">
         <div className="fj-header-left">
-          <span className="fj-pack-pill">{currentPack.badge}</span>
+          <span
+            className="fj-pack-pill"
+            style={{ ['--pack-accent' as string]: currentPack.themeAccent } as React.CSSProperties}
+          >
+            {currentPack.badge}
+          </span>
           <span className="fj-pack-title">{currentPack.title}</span>
         </div>
 
         <div className="fj-header-crest">
-          <span className="fj-crest-star" aria-hidden="true">
-            ♛
-          </span>
+          <span className="fj-crest-dot" aria-hidden="true" />
           <span>FINAL JEOPARDY!</span>
-          <span className="fj-crest-star" aria-hidden="true">
-            ♛
-          </span>
         </div>
 
         <div className="fj-header-right">
@@ -255,12 +253,12 @@ export function FinalJeopardyStage({ game }: FinalJeopardyStageProps) {
         {fj.phase === 'category' && (
           <div className="fj-category-stage">
             <div className="fj-category-card">
-              <div className="tile-glass-sheen" aria-hidden="true" />
+              <div className="title-iridescent-edge" aria-hidden="true" />
               <span className="fj-card-kicker">TONIGHT&apos;S FINAL JEOPARDY! CATEGORY</span>
               <h1 className="fj-category-headline">{clueData.category}</h1>
               <div className="fj-card-accent-rule" aria-hidden="true" />
               <span className="fj-card-sub">
-                DECIDE HOW MUCH YOU&apos;RE WILLING TO RISK!
+                Decide how much your team is willing to risk.
               </span>
             </div>
 
@@ -276,7 +274,7 @@ export function FinalJeopardyStage({ game }: FinalJeopardyStageProps) {
         {fj.phase === 'wagers' && (
           <div className="fj-wagers-stage">
             <div className="fj-mini-category-ribbon">
-              <span className="fj-mini-cat-kicker">CATEGORY:</span>
+              <span className="fj-mini-cat-kicker">CATEGORY</span>
               <span className="fj-mini-cat-title">{clueData.category}</span>
             </div>
 
@@ -297,18 +295,18 @@ export function FinalJeopardyStage({ game }: FinalJeopardyStageProps) {
         {fj.phase === 'clue' && (
           <div className="fj-clue-stage">
             <div className="fj-mini-category-ribbon">
-              <span className="fj-mini-cat-kicker">FINAL JEOPARDY! CATEGORY:</span>
+              <span className="fj-mini-cat-kicker">FINAL JEOPARDY!</span>
               <span className="fj-mini-cat-title">{clueData.category}</span>
             </div>
 
             <div className="fj-clue-card">
-              <div className="tile-glass-sheen" aria-hidden="true" />
+              <div className="title-iridescent-edge" aria-hidden="true" />
               <p className={`fj-clue-text ${getFinalClueSizeClass(clueData.clue)}`}>
                 {clueData.clue}
               </p>
             </div>
 
-            {/* Dramatic 30-Second Segmented Think! Countdown Bar */}
+            {/* 30-Second Segmented Luminous Think! Countdown Bar */}
             <div
               className={[
                 'fj-think-bar-wrap',
@@ -331,10 +329,10 @@ export function FinalJeopardyStage({ game }: FinalJeopardyStageProps) {
               <div className="fj-think-meta">
                 <span className="fj-think-label">
                   {isThinkDone
-                    ? "PENS DOWN — TIME'S UP!"
+                    ? "Pens down — time's up!"
                     : fj.timerActive
-                      ? 'THINK! MUSIC IN PROGRESS — WRITE DOWN YOUR RESPONSE'
-                      : 'READY FOR 30-SECOND THINK! COUNTDOWN'}
+                      ? 'Think! in progress — write down your final response'
+                      : 'Ready for 30-second Think! countdown'}
                 </span>
                 <span className="fj-think-clock" aria-live="off">
                   0:{String(Math.ceil(Math.max(0, fj.timerSecondsLeft))).padStart(2, '0')}
@@ -347,7 +345,7 @@ export function FinalJeopardyStage({ game }: FinalJeopardyStageProps) {
         {/* PHASE 4 & 5: SEQUENTIAL TEAM REVEAL / COMPLETE */}
         {(fj.phase === 'reveal' || fj.phase === 'complete') && (
           <div className="fj-reveal-stage">
-            {/* Top Category + Official Answer Ribbon */}
+            {/* Top Category + Official Answer Glass Ribbon */}
             <div className="fj-reveal-answer-bar">
               <div className="fj-reveal-cat-block">
                 <span className="fj-reveal-cat-kicker">{clueData.category}</span>
@@ -355,7 +353,7 @@ export function FinalJeopardyStage({ game }: FinalJeopardyStageProps) {
                   <span className="fj-reveal-official-ans">{clueData.answer}</span>
                 ) : (
                   <span className="fj-reveal-pending-ans">
-                    AWAITING CONTESTANT REVEALS...
+                    Awaiting contestant reveals…
                   </span>
                 )}
               </div>
@@ -395,7 +393,7 @@ export function FinalJeopardyStage({ game }: FinalJeopardyStageProps) {
               className="stage-gold-btn fj-solo-btn"
               onClick={() => game.setFinalJeopardyPhase('wagers')}
             >
-              COLLECT WAGERS →
+              Collect Wagers →
             </button>
           )}
           {fj.phase === 'wagers' && (
@@ -405,14 +403,14 @@ export function FinalJeopardyStage({ game }: FinalJeopardyStageProps) {
                 className="solo-mini-btn"
                 onClick={() => game.lockAllFinalWagers()}
               >
-                LOCK ALL WAGERS
+                Lock All Wagers
               </button>
               <button
                 type="button"
                 className="stage-gold-btn fj-solo-btn"
                 onClick={() => game.setFinalJeopardyPhase('clue')}
               >
-                REVEAL FINAL CLUE →
+                Reveal Final Clue →
               </button>
             </>
           )}
@@ -425,14 +423,14 @@ export function FinalJeopardyStage({ game }: FinalJeopardyStageProps) {
                   fj.timerActive ? game.stopFinalTimer() : game.startFinalTimer(30)
                 }
               >
-                {fj.timerActive ? 'PAUSE THINK! TIMER' : '🎵 START 30s THINK!'}
+                {fj.timerActive ? 'Pause Think! Timer' : 'Start 30s Think!'}
               </button>
               <button
                 type="button"
                 className="stage-gold-btn fj-solo-btn"
                 onClick={() => game.setFinalJeopardyPhase('reveal')}
               >
-                BEGIN REVEALS →
+                Begin Reveals →
               </button>
             </>
           )}
@@ -443,14 +441,14 @@ export function FinalJeopardyStage({ game }: FinalJeopardyStageProps) {
                 className="stage-gold-btn fj-solo-btn"
                 onClick={() => game.revealNextFinalTeam()}
               >
-                REVEAL NEXT TEAM (SPACE) →
+                Reveal Next Team (Space) →
               </button>
               <button
                 type="button"
                 className="solo-mini-btn"
                 onClick={() => game.goToFinale()}
               >
-                GRAND FINALE →
+                Grand Finale →
               </button>
             </>
           )}
@@ -460,7 +458,7 @@ export function FinalJeopardyStage({ game }: FinalJeopardyStageProps) {
               className="stage-gold-btn fj-solo-btn"
               onClick={() => game.goToFinale()}
             >
-              PROCEED TO GRAND FINALE →
+              Proceed to Grand Finale →
             </button>
           )}
         </footer>
