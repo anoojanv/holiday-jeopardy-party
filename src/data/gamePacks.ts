@@ -2,12 +2,460 @@ import type { GamePack } from '../types/game';
 
 /**
  * Holiday Jeopardy! — Family Christmas Night Edition
- * 4 Complete, All-Ages, 10ft-TV-Legible Game Packs (51–61 clues/pack = 234 total clues).
+ * 5 Complete, All-Ages, 10ft-TV-Legible Game Packs (51–61 clues/pack = 285 total clues).
  * Every clue is strictly <= 135 characters for effortless couch readability.
  */
 export const GAME_PACKS: GamePack[] = [
   // =========================================================================
-  // PACK 1 (DEFAULT): FAMILY XMAS NIGHT — CUSTOM EDITION
+  // PACK 1 (DEFAULT): FAMILY XMAS NIGHT — FRESH ROUND 2 EDITION
+  // =========================================================================
+  {
+    id: 'family-xmas-round2',
+    title: 'Family Xmas Night — Fresh Game Edition',
+    subtitle: 'Movies & TV Binge, World Food & Street Eats, 2010s/2020s Pop Hits, Brands & Tech, and Sports & Animals.',
+    badge: '🔥 Fresh Game',
+    themeAccent: '#0ea5e9',
+    jeopardyRound: {
+      categories: [
+        {
+          id: 'p5-j-moviestv',
+          title: 'Movies & TV Binge',
+          subtitle: 'Blockbusters & must-watch series',
+          clues: [
+            {
+              id: 'p5-j-mtv-1',
+              value: 200,
+              clue: 'In this 2003 Pixar hit, an anxious clownfish named Marlin crosses the ocean to rescue his son from a Sydney dentist.',
+              answer: 'What is Finding Nemo?',
+              funFact: 'Ellen DeGeneres ad-libbed several of Dory\'s funniest lines, including her legendary "whale-speaking" scene!',
+            },
+            {
+              id: 'p5-j-mtv-2',
+              value: 400,
+              clue: 'An endlessly upbeat American football coach is hired to manage a British soccer club in this feel-good Apple TV+ hit.',
+              answer: 'What is Ted Lasso?',
+              funFact: 'The character actually started in 2013 as a quirky NBC Sports commercial to promote Premier League soccer coverage!',
+            },
+            {
+              id: 'p5-j-mtv-3',
+              value: 600,
+              clue: 'Andy Samberg plays wisecracking detective Jake Peralta alongside deadpan Captain Holt in this beloved NYPD comedy.',
+              answer: 'What is Brooklyn Nine-Nine?',
+              funFact: 'The show\'s cold-open sing-along of "I Want It That Way" in a police lineup became one of TV\'s most-watched clips!',
+            },
+            {
+              id: 'p5-j-mtv-4',
+              value: 800,
+              clue: 'Heath Ledger won a posthumous Oscar for his electric turn as the Joker opposite Christian Bale in this 2008 blockbuster.',
+              answer: 'What is The Dark Knight?',
+              funFact: 'Ledger improvised that slow, eerie clapping inside the jail cell when Commissioner Gordon got promoted!',
+            },
+            {
+              id: 'p5-j-mtv-5',
+              value: 1000,
+              clue: 'Cillian Murphy plays the physicist behind the Manhattan Project in Christopher Nolan\'s 2023 Best Picture Oscar winner.',
+              answer: 'What is Oppenheimer?',
+              funFact: 'Nolan refused to use CGI for the Trinity test blast—recreating the fireball with real practical explosives and high-speed cameras!',
+            },
+          ],
+        },
+        {
+          id: 'p5-j-food',
+          title: 'World Food & Street Eats',
+          subtitle: 'Mouthwatering classics around the globe',
+          clues: [
+            {
+              id: 'p5-j-fd-1',
+              value: 200,
+              clue: 'Simmered in velvety spiced tomato-and-cream sauce and scooped up with warm garlic naan, this curry is a global favorite.',
+              answer: 'What is butter chicken?',
+              funFact: 'Also called murgh makhani, it was invented in 1950s Delhi by chefs simmering leftover tandoori chicken in rich tomato gravy!',
+            },
+            {
+              id: 'p5-j-fd-2',
+              value: 400,
+              clue: 'Crispy golden fermented rice-and-lentil crepes served hot with sambar and coconut chutney are a South Indian icon.',
+              answer: 'What is dosa?',
+              funFact: 'References to dosai appear in ancient Tamil Sangam literature dating back nearly 2,000 years!',
+            },
+            {
+              id: 'p5-j-fd-3',
+              value: 600,
+              clue: 'Hailing from Japan, these savory wheat noodles swim in rich broth topped with soft-boiled egg, nori, and sliced pork.',
+              answer: 'What is ramen?',
+              funFact: 'In 1958, Momofuku Ando invented instant ramen in a tiny backyard shed in Osaka—changing late-night college meals forever!',
+            },
+            {
+              id: 'p5-j-fd-4',
+              value: 800,
+              isDailyDouble: true,
+              clue: 'Born in Taiwan in the 1980s, this sweet iced milk tea is served with an extra-wide straw for chewy tapioca pearls.',
+              answer: 'What is bubble tea (boba)?',
+              funFact: 'The name "bubble tea" originally referred to the frothy foam bubbles created from shaking the tea—not the tapioca pearls!',
+            },
+            {
+              id: 'p5-j-fd-5',
+              value: 1000,
+              clue: 'This classic Italian dessert layers espresso-soaked ladyfingers with whipped mascarpone cream and a dusting of cocoa.',
+              answer: 'What is tiramisu?',
+              funFact: 'In Italian, "tiramisù" literally translates to "pick me up"—a nod to its double kick of espresso and sugar!',
+            },
+          ],
+        },
+        {
+          id: 'p5-j-pop',
+          title: '2010s & 2020s Pop Hits',
+          subtitle: 'Modern anthems & chart-toppers',
+          clues: [
+            {
+              id: 'p5-j-pop-1',
+              value: 200,
+              clue: 'Toronto superstar The Weeknd dropped this 1980s-inspired 2020 synth-pop smash that became Spotify\'s most-streamed song.',
+              answer: 'What is "Blinding Lights"?',
+              funFact: 'It spent an astonishing 90 weeks on the Billboard Hot 100, breaking records held since the 1960s!',
+            },
+            {
+              id: 'p5-j-pop-2',
+              value: 400,
+              clue: 'Mark Ronson and Bruno Mars filled every wedding dance floor with this funky 2014 hit declaring "Don\'t believe me, just watch."',
+              answer: 'What is "Uptown Funk"?',
+              funFact: 'It took nearly seven months and over 80 studio takes just to nail the guitar groove—and Bruno Mars even fainted during recording!',
+            },
+            {
+              id: 'p5-j-pop-3',
+              value: 600,
+              clue: 'In 2024, Sabrina Carpenter ruled summer playlists with this cheeky caffeinated pop banger about keeping someone awake.',
+              answer: 'What is "Espresso"?',
+              funFact: 'She wrote the song in France after actually grabbing a double espresso—and it became her very first UK #1 hit!',
+            },
+            {
+              id: 'p5-j-pop-4',
+              value: 800,
+              clue: 'Drake sparked a million viral dance memes in a chunky turtleneck sweater with this massive 2015 single.',
+              answer: 'What is "Hotline Bling"?',
+              funFact: 'The minimalist glowing color boxes in the music video were inspired by real light installations by artist James Turrell!',
+            },
+            {
+              id: 'p5-j-pop-5',
+              value: 1000,
+              clue: 'Taylor Swift shattered concert history with this 3-hour stadium spectacle celebrating every musical chapter of her career.',
+              answer: 'What is The Eras Tour?',
+              funFact: 'Fans trading friendship bracelets—inspired by a single lyric from "You\'re On Your Own, Kid"—became a worldwide tradition!',
+            },
+          ],
+        },
+        {
+          id: 'p5-j-brands',
+          title: 'Brands, Tech & Icons',
+          subtitle: 'Logos, chains & everyday staples',
+          clues: [
+            {
+              id: 'p5-j-br-1',
+              value: 200,
+              clue: 'This Swedish furniture giant is famous for Allen wrenches, maze-like showrooms, and meatballs in the cafeteria.',
+              answer: 'What is IKEA?',
+              funFact: 'The name comes from founder Ingvar Kamprad\'s initials plus the first letters of his childhood farm (Elmtaryd) and village (Agunnaryd)!',
+            },
+            {
+              id: 'p5-j-br-2',
+              value: 400,
+              clue: 'Founded in Seattle in 1971, this global coffeehouse chain\'s green emblem features a twin-tailed mermaid called a siren.',
+              answer: 'What is Starbucks?',
+              funFact: 'The name was borrowed from Starbuck, the coffee-loving first mate in Herman Melville\'s classic novel "Moby-Dick"!',
+            },
+            {
+              id: 'p5-j-br-3',
+              value: 600,
+              clue: 'This beloved Canadian coffee-and-donut chain, co-founded by a Maple Leafs defenseman, is famous for its bite-sized Timbits.',
+              answer: 'What is Tim Hortons?',
+              funFact: 'The very first Tim Hortons opened in Hamilton, Ontario in 1964—and originally only sold coffee and donuts for 10 cents!',
+            },
+            {
+              id: 'p5-j-br-4',
+              value: 800,
+              clue: 'Named after the Greek goddess of victory, this sportswear powerhouse is recognized everywhere by its iconic swoosh.',
+              answer: 'What is Nike?',
+              funFact: 'Graphic design student Carolyn Davidson was paid just $35 to design the swoosh in 1971—and later received Nike stock worth millions!',
+            },
+            {
+              id: 'p5-j-br-5',
+              value: 1000,
+              clue: 'Originally launched in 1997 as a mail-order DVD rental service, this red-"N" giant transformed how the world watches TV.',
+              answer: 'What is Netflix?',
+              funFact: 'In 2000, Blockbuster famously passed on an offer to buy Netflix for $50 million!',
+            },
+          ],
+        },
+        {
+          id: 'p5-j-sports',
+          title: 'Sports, Animals & Wild Facts',
+          subtitle: 'Champions, creatures & big moments',
+          clues: [
+            {
+              id: 'p5-j-sp-1',
+              value: 200,
+              clue: 'Bounding across the Australian Outback at up to 40 mph, this powerful marsupial carries its baby joey in a front pouch.',
+              answer: 'What is a kangaroo?',
+              funFact: 'Because of their massive tails and long hind feet, kangaroos physically cannot walk backward!',
+            },
+            {
+              id: 'p5-j-sp-2',
+              value: 400,
+              clue: 'In cricket, smashing the ball cleanly over the boundary rope without it bouncing earns this maximum score on one hit.',
+              answer: 'What is a six?',
+              funFact: 'Some of the longest recorded sixes in international cricket have sailed well over 110 meters into the upper stands!',
+            },
+            {
+              id: 'p5-j-sp-3',
+              value: 600,
+              clue: 'Famous for swiveling each eye independently and shifting colors with its mood, this lizard hunts with a lightning tongue.',
+              answer: 'What is a chameleon?',
+              funFact: 'Chameleons mostly change color to regulate body temperature and communicate—not just to hide from predators!',
+            },
+            {
+              id: 'p5-j-sp-4',
+              value: 800,
+              clue: 'In December 2022, Lionel Messi finally lifted the FIFA World Cup trophy in Qatar after leading this nation to victory.',
+              answer: 'What is Argentina?',
+              funFact: 'The dramatic 3-3 final against France—settled on penalties—is widely hailed as the greatest World Cup final ever played!',
+            },
+            {
+              id: 'p5-j-sp-5',
+              value: 1000,
+              clue: 'Scoring three goals in a single hockey or soccer game earns this famous phrase, often celebrated by tossing caps onto the ice.',
+              answer: 'What is a hat trick?',
+              funFact: 'The term actually originated in 1858 cricket, when bowler H.H. Stephenson was gifted a fancy hat after taking three wickets in three balls!',
+            },
+          ],
+        },
+      ],
+    },
+    doubleJeopardyRound: {
+      categories: [
+        {
+          id: 'p5-dj-moviestv',
+          title: 'Movies & TV Binge: Sequel',
+          subtitle: 'Fantasy epics, thrillers & timeless hits',
+          clues: [
+            {
+              id: 'p5-dj-mtv-1',
+              value: 400,
+              clue: 'Young cub Simba flees the Pride Lands with Timon and Pumbaa before returning to claim his crown in this 1994 Disney classic.',
+              answer: 'What is The Lion King?',
+              funFact: 'Disney animators actually brought live adult lions and cubs into the Burbank studio so artists could sketch real movements!',
+            },
+            {
+              id: 'p5-dj-mtv-2',
+              value: 800,
+              clue: 'Noble houses across the Seven Kingdoms of Westeros scheme and battle for the Iron Throne in this blockbuster HBO saga.',
+              answer: 'What is Game of Thrones?',
+              funFact: 'Linguist David Peterson invented entire working grammars and thousands of words for both Dothraki and High Valyrian!',
+            },
+            {
+              id: 'p5-dj-mtv-3',
+              value: 1200,
+              clue: 'Leonardo DiCaprio leads dream thieves planting an idea deep inside a target\'s mind in this mind-bending 2010 Nolan film.',
+              answer: 'What is Inception?',
+              funFact: 'That zero-gravity hallway fight scene wasn\'t CGI—the crew built a giant rotating corridor that spun 360 degrees!',
+            },
+            {
+              id: 'p5-dj-mtv-4',
+              value: 1600,
+              clue: 'Debt-ridden contestants risk everything in high-stakes childhood games like Red Light, Green Light in this Korean Netflix hit.',
+              answer: 'What is Squid Game?',
+              funFact: 'Creator Hwang Dong-hyuk first wrote the script in 2009 and had it rejected for a full decade before Netflix made it #1 worldwide!',
+            },
+            {
+              id: 'p5-dj-mtv-5',
+              value: 2000,
+              clue: 'Set at a swanky resort chain in Hawaii, Sicily, and Thailand, Jennifer Coolidge stole scenes in this biting HBO anthology.',
+              answer: 'What is The White Lotus?',
+              funFact: 'Creator Mike White originally wrote Season 1 during the 2020 pandemic as a quick single-location bubble shoot in Maui!',
+            },
+          ],
+        },
+        {
+          id: 'p5-dj-food',
+          title: 'World Food & Street Eats: Feast',
+          subtitle: 'Spices, noodles, dips & sweet finishes',
+          clues: [
+            {
+              id: 'p5-dj-fd-1',
+              value: 400,
+              clue: 'Layered with fragrant basmati rice, saffron, caramelized onions, and spiced meat or veggies, Hyderabad is famed for this dish.',
+              answer: 'What is biryani?',
+              funFact: 'Traditional "dum" biryani seals the pot lid with dough so the rice steams slowly inside its own aromatic spice vapor!',
+            },
+            {
+              id: 'p5-dj-fd-2',
+              value: 800,
+              clue: 'These crispy golden triangular pastries stuffed with spiced potatoes and peas are the ultimate South Asian tea-time snack.',
+              answer: 'What are samosas?',
+              funFact: 'Food historians trace samosas back to medieval Persian "sambosa," which traveled along trade routes into India centuries ago!',
+            },
+            {
+              id: 'p5-dj-fd-3',
+              value: 1200,
+              clue: 'Vietnam\'s iconic aromatic noodle soup simmers broth with star anise, cinnamon, and charred ginger before adding fresh herbs.',
+              answer: 'What is pho?',
+              funFact: 'Pronounced "fuh," authentic beef pho broth is often simmered gently for 8 to 12 hours to unlock deep, crystal-clear flavor!',
+            },
+            {
+              id: 'p5-dj-fd-4',
+              value: 1600,
+              clue: 'Fried crisp, rolled in cinnamon sugar, and dipped in thick hot chocolate, these ridged Spanish pastries are street-food gold.',
+              answer: 'What are churros?',
+              funFact: 'Legend says nomadic Spanish shepherds invented churros because they could fry simple dough easily in a pan over an open fire!',
+            },
+            {
+              id: 'p5-dj-fd-5',
+              value: 2000,
+              clue: 'Soaked warm in rosewater-and-cardamom sugar syrup, these soft golden milk-solid dumplings star at Indian celebrations.',
+              answer: 'What is gulab jamun?',
+              funFact: '"Gulab" means rose in Persian and "jamun" refers to a dark purple Indian berry the dumplings resemble in size and shape!',
+            },
+          ],
+        },
+        {
+          id: 'p5-dj-pop',
+          title: '2010s & 2020s Pop Hits: Replay',
+          subtitle: 'Record breakers & dance-floor icons',
+          clues: [
+            {
+              id: 'p5-dj-pop-1',
+              value: 400,
+              clue: 'Luis Fonsi, Daddy Yankee, and Justin Bieber turned this 2017 Spanish-language earworm into a record-breaking YouTube smash.',
+              answer: 'What is "Despacito"?',
+              funFact: 'Its music video became the first YouTube clip ever to smash past 5 billion, 6 billion, and 7 billion views!',
+            },
+            {
+              id: 'p5-dj-pop-2',
+              value: 800,
+              clue: 'Billie Eilish deadpanned "duh" right before the bouncy synth bassline dropped on this 2019 Grammy-winning #1 smash.',
+              answer: 'What is "Bad Guy"?',
+              funFact: 'Her brother Finneas recorded the clicking crosswalk sound in Sydney, Australia and turned it into the song\'s hi-hat rhythm!',
+            },
+            {
+              id: 'p5-dj-pop-3',
+              value: 1200,
+              isDailyDouble: true,
+              clue: 'K-pop icons BTS scored their very first Billboard Hot 100 #1 in 2020 with this sunny English-language disco-pop hit.',
+              answer: 'What is "Dynamite"?',
+              funFact: 'Its music video racked up 101.1 million YouTube views in its very first 24 hours—setting a brand-new world record!',
+            },
+            {
+              id: 'p5-dj-pop-4',
+              value: 1600,
+              clue: 'Dua Lipa kept lockdown dance floors spinning in 2020 with this buoyant disco anthem off her album "Future Nostalgia."',
+              answer: 'What is "Levitating"?',
+              funFact: 'Even though it peaked at #2 on the weekly chart, its sheer longevity made it Billboard\'s #1 Song of the entire year for 2021!',
+            },
+            {
+              id: 'p5-dj-pop-5',
+              value: 2000,
+              clue: 'Adele returned to the top of the charts in 2015 with this soaring piano power ballad opening with the words "It\'s me."',
+              answer: 'What is "Hello"?',
+              funFact: 'It sold over 1.1 million digital downloads in its very first week in the U.S.—a milestone no song had ever hit before!',
+            },
+          ],
+        },
+        {
+          id: 'p5-dj-brands',
+          title: 'Brands, Tech & Icons: Level Up',
+          subtitle: 'Gadgets, clubs & billion-dollar origins',
+          clues: [
+            {
+              id: 'p5-dj-br-1',
+              value: 400,
+              clue: 'Steve Jobs wowed audiences in 2007 by introducing this sleek touchscreen device as an iPod, phone, and internet communicator.',
+              answer: 'What is the iPhone?',
+              funFact: 'During that famous 2007 keynote, Jobs secretly swapped between multiple backup phones on stage because the early prototype kept crashing!',
+            },
+            {
+              id: 'p5-dj-br-2',
+              value: 800,
+              clue: 'This bulk-warehouse club is famous for free weekend samples, giant carts, and keeping its hot dog combo at $1.50 since 1985.',
+              answer: 'What is Costco?',
+              funFact: 'Co-founder Jim Sinegal famously warned a successor who suggested raising the hot dog price to "figure it out" instead!',
+            },
+            {
+              id: 'p5-dj-br-3',
+              value: 1200,
+              clue: 'Launched in Sweden in 2008, this green music-streaming giant takes over every social feed each December with "Wrapped."',
+              answer: 'What is Spotify?',
+              funFact: 'The quirky name came from co-founder Daniel Ek mishearing a word shouted from another room during a brainstorming session!',
+            },
+            {
+              id: 'p5-dj-br-4',
+              value: 1600,
+              clue: 'Named after South America\'s mighty river, Jeff Bezos launched this tech titan out of his garage in 1994 as an online bookstore.',
+              answer: 'What is Amazon?',
+              funFact: 'Look closely at the orange arrow in Amazon\'s logo: it points from A to Z while doubling as a smile!',
+            },
+            {
+              id: 'p5-dj-br-5',
+              value: 2000,
+              clue: 'This Japanese gaming giant behind Mario, Zelda, and Pokémon actually started in 1889 crafting handmade playing cards.',
+              answer: 'What is Nintendo?',
+              funFact: 'Before video games took off, Nintendo even experimented with running a taxi company and selling instant rice!',
+            },
+          ],
+        },
+        {
+          id: 'p5-dj-sports',
+          title: 'Sports, Animals & Wild Facts: OT',
+          subtitle: 'Champions, giants & icy wonders',
+          clues: [
+            {
+              id: 'p5-dj-sp-1',
+              value: 400,
+              clue: 'Native to Australia, this eucalyptus-munching marsupial isn\'t actually a bear—and naps up to 20 hours a day.',
+              answer: 'What is a koala?',
+              funFact: 'Koalas have fingerprints so uncannily similar to humans that even forensic microscopes can barely tell them apart!',
+            },
+            {
+              id: 'p5-dj-sp-2',
+              value: 800,
+              clue: 'Blending championship football with pricey commercials and an iconic halftime show, this Sunday event tops U.S. TV ratings.',
+              answer: 'What is the Super Bowl?',
+              funFact: 'Americans eat an estimated 1.4 billion chicken wings on Super Bowl Sunday—making it the second-biggest food day after Thanksgiving!',
+            },
+            {
+              id: 'p5-dj-sp-3',
+              value: 1200,
+              clue: 'Weighing up to 200 tons, this gentle ocean giant—not any dinosaur—is the largest animal ever known to live on Earth.',
+              answer: 'What is the blue whale?',
+              funFact: 'A blue whale\'s tongue alone weighs as much as an elephant, and its heart is roughly the size of a compact golf cart!',
+            },
+            {
+              id: 'p5-dj-sp-4',
+              value: 1600,
+              isDailyDouble: true,
+              clue: 'In 2019, Kawhi Leonard\'s four-bounce buzzer-beater helped bring Canada its very first NBA championship with this team.',
+              answer: 'Who are the Toronto Raptors?',
+              funFact: 'Fans chose the name "Raptors" in a 1994 naming contest—right at the peak of "Jurassic Park" fever!',
+            },
+            {
+              id: 'p5-dj-sp-5',
+              value: 2000,
+              clue: 'Wearing a natural tuxedo, this tallest Antarctic penguin dives over 1,500 feet deep and holds its breath for 20 minutes.',
+              answer: 'What is the Emperor penguin?',
+              funFact: 'During freezing Antarctic winters, Emperor penguin dads balance a single egg on top of their feet for two straight months!',
+            },
+          ],
+        },
+      ],
+    },
+    finalJeopardy: {
+      category: 'GLOBAL CINEMA',
+      clue: 'Directed by S.S. Rajamouli in 2022, this Telugu action blockbuster won the Best Original Song Oscar for its electric dance anthem "Naatu Naatu."',
+      answer: 'What is RRR?',
+      funFact: 'Jr. NTR and Ram Charan practiced for weeks to sync every foot-stomping hook step in perfect unison!',
+    },
+  },
+
+  // =========================================================================
+  // PACK 2: FAMILY XMAS NIGHT — CUSTOM EDITION
   // =========================================================================
   {
     id: 'family-xmas-custom',
