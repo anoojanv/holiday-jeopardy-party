@@ -26,10 +26,10 @@ import type {
 } from '../types/game';
 import { soundEngine } from '../utils/soundEngine';
 
-export const STORAGE_KEY = 'holiday-jeopardy-state-v3';
+export const STORAGE_KEY = 'holiday-jeopardy-state-v4';
 export const CUSTOM_PACKS_KEY = 'holiday-jeopardy-custom-packs-v1';
 export const SOUND_STORAGE_KEY = 'holiday-jeopardy-sound-event-v1';
-export const CHANNEL_NAME = 'holiday-jeopardy-sync-v1';
+export const CHANNEL_NAME = 'holiday-jeopardy-sync-v3';
 export const HOLIDAY_SPIRIT_FJ_FLOOR = 500;
 
 const MAX_UNDO = 30;

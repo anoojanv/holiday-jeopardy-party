@@ -71,7 +71,7 @@ export function PackPickerModal({
               🎄 Choose Holiday Jeopardy! Game Pack
             </h2>
             <p className="modal-subtitle">
-              {allPacks.length} packs available — each packed with 2 full 6×5 boards, Daily Doubles,
+              {allPacks.length} packs available — each packed with 2 full boards, Daily Doubles,
               and a Final Jeopardy! showdown.
             </p>
           </div>
